@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, ScrollView, Dimensions, Animated } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { C, SKY_GRADIENT, TITLE_FONT } from '../theme';
 import { Team } from '../types';
 import { TeamShield } from './SelectionScreen';
 import { SoundManager } from '../sound';
@@ -91,7 +92,7 @@ export default function ChampionScreen({
           vy: 1.5 + Math.random() * 3.5,
           angle: Math.random() * Math.PI * 2,
           angleSpeed: 0.02 + Math.random() * 0.04,
-          color: ['#FFD700', '#FFA000', '#00FF66', '#00E5FF', '#FF007F', '#CC00FF', '#FFFFFF'][Math.floor(Math.random() * 7)],
+          color: ['#FFD23F', '#FFB800', '#7DFFA0', '#B9FBFF', '#FF007F', '#CC00FF', '#FFFFFF'][Math.floor(Math.random() * 7)],
           width: 6 + Math.random() * 7,
           height: 8 + Math.random() * 10,
           rotation: Math.random() * 360,
@@ -125,7 +126,7 @@ export default function ChampionScreen({
 
   return (
     <LinearGradient
-      colors={['#060814', '#020308']}
+      colors={SKY_GRADIENT}
       style={styles.container}
     >
       {/* Soft Ambient glowing gold light simulation without web filters */}
@@ -175,7 +176,7 @@ export default function ChampionScreen({
 
         <TouchableOpacity style={styles.finishBtn} onPress={handleFinish} activeOpacity={0.85}>
           <LinearGradient
-            colors={['#FFD700', '#FFA000']}
+            colors={['#FFD23F', '#FFB800']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.finishBtnGradient}
@@ -215,14 +216,14 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   superTitle: {
-    color: '#A2A8C4',
+    color: '#D4E6FF',
     fontSize: 11,
     fontWeight: '900',
     letterSpacing: 3,
     marginBottom: 4,
   },
   title: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 34,
     fontWeight: '900',
     letterSpacing: 2,
@@ -235,12 +236,12 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   glowingBorders: {
-    shadowColor: '#FFD700',
+    shadowColor: '#FFD23F',
     shadowOpacity: 0.5,
     shadowOffset: { width: 0, height: 8 },
     shadowRadius: 20,
     elevation: 15,
-    backgroundColor: '#060814',
+    backgroundColor: '#1559C9',
     borderRadius: 60,
     padding: 10,
     borderWidth: 1.5,
@@ -254,14 +255,14 @@ const styles = StyleSheet.create({
     letterSpacing: 1.5,
   },
   statsDetailsText: {
-    color: '#00E5FF',
+    color: '#B9FBFF',
     fontSize: 12,
     fontWeight: '900',
     marginTop: 8,
     letterSpacing: 1.5,
   },
   balloonSpeech: {
-    backgroundColor: 'rgba(22, 28, 54, 0.45)',
+    backgroundColor: 'rgba(8, 36, 104, 0.45)',
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 24,
@@ -271,7 +272,7 @@ const styles = StyleSheet.create({
     marginBottom: 35,
   },
   balloonTitle: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 11,
     fontWeight: '900',
     letterSpacing: 1.5,

@@ -1,16 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, ScrollView, Dimensions, Animated, Vibration, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { C, SKY_GRADIENT, TITLE_FONT } from '../theme';
 import { Team } from '../types';
 import { TeamShield } from './SelectionScreen';
+import { getBadgeSource } from '../badges';
+import { useProfile } from '../progress';
+import { getEquippedStyle } from '../cosmetics';
 
 const ScoreboardCrest = React.memo(function ScoreboardCrest({ team }: { team: Team }) {
   const [imageError, setImageError] = useState(false);
+  const badgeSource = getBadgeSource(team.badge);
 
-  if (!imageError && team.badge) {
+  if (!imageError && badgeSource) {
     return (
       <Image
-        source={{ uri: team.badge }}
+        source={badgeSource}
         style={styles.scoreboardCrestImage}
         onError={() => setImageError(true)}
       />
@@ -67,6 +72,12 @@ export default function MatchScreen({
   onMatchFinish,
   onCancel,
 }: MatchScreenProps) {
+  // Itens visuais equipados na loja
+  const profile = useProfile();
+  const pitch = getEquippedStyle('pitch', profile?.equipped.pitch).pitch!;
+  const celebration = getEquippedStyle('celebration', profile?.equipped.celebration).celebration!;
+  const board = getEquippedStyle('scoreboard', profile?.equipped.scoreboard).scoreboard!;
+
   // Estados para exibição
   const [score1, setScore1] = useState(0);
   const [score2, setScore2] = useState(0);
@@ -131,9 +142,9 @@ export default function MatchScreen({
   // Configuração da duração do jogo baseada na velocidade
   const getMatchDuration = () => {
     switch (gameSpeed) {
-      case 'fast': return 15000; // 15 segundos
-      case 'turbo': return 8000; // 8 segundos
-      default: return 28000; // 28 segundos
+      case 'fast': return 10000; // 10 segundos
+      case 'turbo': return 6000; // 6 segundos
+      default: return 18000; // 18 segundos (antes 28s)
     }
   };
 
@@ -610,7 +621,7 @@ export default function MatchScreen({
         y: startY,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        color: ['#FF007F', '#00FF66', '#00E5FF', '#FFD700', '#CC00FF', '#FF5722'][Math.floor(Math.random() * 6)],
+        color: celebration.particles[Math.floor(Math.random() * celebration.particles.length)],
         size: 5 + Math.random() * 8,
         opacity: 1,
         scale: 1 + Math.random() * 1.5,
@@ -706,7 +717,7 @@ export default function MatchScreen({
     <Animated.View style={[styles.container, { transform: [{ translateX: shakeAnim }] }]}>
       {/* Space gradient background */}
       <LinearGradient
-        colors={['#060814', '#020308']}
+        colors={SKY_GRADIENT}
         style={StyleSheet.absoluteFillObject}
       />
 
@@ -721,7 +732,7 @@ export default function MatchScreen({
         {/* Left Team (Slanted Purple Banner) */}
         <View style={styles.slantedBannerWrapper}>
           <LinearGradient
-            colors={['rgba(123, 31, 162, 0.75)', 'rgba(74, 20, 140, 0.9)']}
+            colors={board.left}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.slantedBanner}
@@ -737,7 +748,7 @@ export default function MatchScreen({
         </View>
 
         {/* Center score box with circular time dial */}
-        <View style={styles.centerScoreBox}>
+        <View style={[styles.centerScoreBox, { backgroundColor: board.center }]}>
           <Text style={styles.scoreText}>{score1}</Text>
           <View style={{ alignItems: 'center', justifyContent: 'center' }}>
             <View style={styles.timeDialCircle}>
@@ -755,7 +766,7 @@ export default function MatchScreen({
         {/* Right Team (Slanted Blue Banner) */}
         <View style={styles.slantedBannerWrapper}>
           <LinearGradient
-            colors={['rgba(0, 145, 234, 0.75)', 'rgba(0, 91, 150, 0.9)']}
+            colors={board.right}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.slantedBanner}
@@ -785,7 +796,7 @@ export default function MatchScreen({
               styles.hudEnergyFill,
               {
                 width: `${energy}%`,
-                backgroundColor: supersonicActive ? '#FF007F' : '#00FF66',
+                backgroundColor: supersonicActive ? '#FF007F' : '#7DFFA0',
               },
             ]}
           />
@@ -794,9 +805,16 @@ export default function MatchScreen({
 
       {/* Physics Field Container */}
       <View style={[styles.arenaContainer, supersonicActive && styles.arenaContainerSupersonic]}>
-        <View style={styles.arenaBorder}>
+        <View style={[styles.arenaBorder, { borderColor: pitch.border }]}>
           {/* Campo de Futebol Circular */}
-          <View style={styles.fieldPitch}>
+          <View style={[styles.fieldPitch, { backgroundColor: pitch.base }]}>
+            {/* Listras do gramado (fixas) */}
+            {[0, 2, 4, 6, 8].map(i => (
+              <View
+                key={i}
+                style={[styles.pitchStripe, { top: (ARENA_SIZE / 10) * i, backgroundColor: pitch.stripe }]}
+              />
+            ))}
             {/* Linhas demarcatórias rotativas */}
             <Animated.View
               style={[
@@ -805,9 +823,9 @@ export default function MatchScreen({
               ]}
             >
               {/* Linha Central */}
-              <View style={styles.centerLine} />
+              <View style={[styles.centerLine, { backgroundColor: pitch.lines }]} />
               {/* Círculo Central */}
-              <View style={styles.centerCircle} />
+              <View style={[styles.centerCircle, { borderColor: pitch.lines }]} />
               {/* Trave Net (Fica embaixo do campo) */}
               <View style={styles.goalBox}>
                 <View style={styles.goalLine} />
@@ -839,7 +857,7 @@ export default function MatchScreen({
               colors={['rgba(0, 229, 255, 0.25)', 'rgba(0, 229, 255, 0.08)']}
               style={styles.speedBtnGradient}
             >
-              <Text style={[styles.speedBtnText, styles.speedBtnTextActive, { color: '#00E5FF' }]}>1x Normal</Text>
+              <Text style={[styles.speedBtnText, styles.speedBtnTextActive, { color: '#B9FBFF' }]}>1x Normal</Text>
             </LinearGradient>
           ) : (
             <Text style={styles.speedBtnText}>1x</Text>
@@ -856,7 +874,7 @@ export default function MatchScreen({
               colors={['rgba(255, 215, 0, 0.25)', 'rgba(255, 215, 0, 0.08)']}
               style={styles.speedBtnGradient}
             >
-              <Text style={[styles.speedBtnText, styles.speedBtnTextActive, { color: '#FFD700' }]}>2x Rápido</Text>
+              <Text style={[styles.speedBtnText, styles.speedBtnTextActive, { color: '#FFD23F' }]}>2x Rápido</Text>
             </LinearGradient>
           ) : (
             <Text style={styles.speedBtnText}>2x</Text>
@@ -873,7 +891,7 @@ export default function MatchScreen({
               colors={['rgba(0, 255, 102, 0.25)', 'rgba(0, 255, 102, 0.08)']}
               style={styles.speedBtnGradient}
             >
-              <Text style={[styles.speedBtnText, styles.speedBtnTextActive, { color: '#00FF66' }]}>4x Turbo</Text>
+              <Text style={[styles.speedBtnText, styles.speedBtnTextActive, { color: '#7DFFA0' }]}>4x Turbo</Text>
             </LinearGradient>
           ) : (
             <Text style={styles.speedBtnText}>4x Turbo</Text>
@@ -930,10 +948,10 @@ export default function MatchScreen({
       {countdown !== '' && (
         <View style={styles.countdownOverlay}>
           <LinearGradient
-            colors={['#0F1326', '#060814']}
+            colors={[C.skyTop, C.skyDeep]}
             style={styles.countdownBox}
           >
-            <Text style={styles.countdownTitle}>FUTARENA 2026</Text>
+            <Text style={styles.countdownTitle}>FUTARENA 2027</Text>
             <View style={styles.countdownDivider} />
             <Text style={styles.countdownText}>{countdown}</Text>
           </LinearGradient>
@@ -944,7 +962,7 @@ export default function MatchScreen({
       {showGoalOverlay && goalScorer && (
         <View style={styles.goalOverlay}>
           <LinearGradient
-            colors={['rgba(3, 6, 18, 0.97)', 'rgba(0, 0, 0, 0.99)']}
+            colors={[celebration.background, celebration.background]}
             style={StyleSheet.absoluteFillObject}
           />
 
@@ -969,7 +987,7 @@ export default function MatchScreen({
           ))}
 
           <Animated.View style={[styles.goalModalContent, { transform: [{ scale: goalScaleAnim }] }]}>
-            <Text style={styles.goalBannerTitle}>GOOOOOOL!!! ⚽</Text>
+            <Text style={styles.goalBannerTitle}>{celebration.title} ⚽</Text>
             <View style={[styles.goalShieldWrapper, { shadowColor: goalScorer.primaryColor }]}>
               <TeamShield team={goalScorer} size="xl" />
             </View>
@@ -1016,8 +1034,8 @@ const styles = StyleSheet.create({
     left: 40,
     right: 40,
     height: 2,
-    backgroundColor: '#00E5FF',
-    shadowColor: '#00E5FF',
+    backgroundColor: '#B9FBFF',
+    shadowColor: '#B9FBFF',
     shadowOpacity: 0.8,
     shadowRadius: 8,
     elevation: 4,
@@ -1058,7 +1076,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   slantedOvrText: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 9,
     fontWeight: '900',
   },
@@ -1074,13 +1092,13 @@ const styles = StyleSheet.create({
   centerScoreBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(3, 8, 20, 0.88)',
+    backgroundColor: 'rgba(8, 30, 80, 0.88)',
     borderWidth: 1.5,
     borderColor: 'rgba(0, 229, 255, 0.25)',
     borderRadius: 14,
     paddingVertical: 6,
     paddingHorizontal: 16,
-    shadowColor: '#00E5FF',
+    shadowColor: '#B9FBFF',
     shadowOpacity: 0.2,
     shadowRadius: 10,
     elevation: 6,
@@ -1088,20 +1106,20 @@ const styles = StyleSheet.create({
   },
   scoreText: {
     color: '#FFFFFF',
-    fontSize: 24,
-    fontWeight: '900',
+    fontSize: 26,
+    fontFamily: TITLE_FONT,
     letterSpacing: 0.5,
   },
   timeDialCircle: {
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: '#02040a',
+    backgroundColor: '#0E2A5C',
     borderWidth: 2,
-    borderColor: '#00E5FF',
+    borderColor: '#B9FBFF',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#00E5FF',
+    shadowColor: '#B9FBFF',
     shadowOpacity: 0.8,
     shadowRadius: 6,
     elevation: 4,
@@ -1123,13 +1141,13 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   hudEnergyText: {
-    color: '#8E9AA8',
+    color: '#C4DCFF',
     fontSize: 10,
     fontWeight: '900',
     letterSpacing: 1.5,
   },
   hudEnergyPercentText: {
-    color: '#00FF66',
+    color: '#7DFFA0',
     fontSize: 10,
     fontWeight: '900',
     letterSpacing: 1,
@@ -1157,13 +1175,13 @@ const styles = StyleSheet.create({
   arenaContainer: {
     width: ARENA_SIZE + 24,
     height: ARENA_SIZE + 24,
-    backgroundColor: 'rgba(22, 28, 54, 0.25)',
+    backgroundColor: 'rgba(8, 36, 104, 0.25)',
     borderRadius: (ARENA_SIZE + 24) / 2,
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.06)',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#00FF66',
+    shadowColor: '#7DFFA0',
     shadowOpacity: 0.25,
     shadowOffset: { width: 0, height: 0 },
     shadowRadius: 24,
@@ -1184,6 +1202,12 @@ const styles = StyleSheet.create({
     backgroundColor: '#07180D',
     borderRadius: ARENA_SIZE / 2,
     position: 'relative',
+  },
+  pitchStripe: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    height: ARENA_SIZE / 10,
   },
   fieldLinesContainer: {
     width: ARENA_SIZE,
@@ -1242,7 +1266,7 @@ const styles = StyleSheet.create({
   speedBtn: {
     flex: 1,
     height: 40,
-    backgroundColor: 'rgba(22, 28, 54, 0.45)',
+    backgroundColor: 'rgba(8, 36, 104, 0.45)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.06)',
     borderRadius: 12,
@@ -1261,7 +1285,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   speedBtnText: {
-    color: '#8E9AA8',
+    color: '#C4DCFF',
     fontSize: 12,
     fontWeight: '800',
   },
@@ -1271,7 +1295,7 @@ const styles = StyleSheet.create({
   narrationFeed: {
     flex: 1,
     width: '100%',
-    backgroundColor: 'rgba(22, 28, 54, 0.45)',
+    backgroundColor: 'rgba(8, 36, 104, 0.45)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.06)',
     borderRadius: 20,
@@ -1288,7 +1312,7 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   narrationHeader: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 10,
     fontWeight: '900',
     letterSpacing: 1.5,
@@ -1340,7 +1364,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   narrationGoalText: {
-    color: '#00FF66',
+    color: '#7DFFA0',
     fontWeight: '900',
   },
   cancelBtn: {
@@ -1360,7 +1384,7 @@ const styles = StyleSheet.create({
   },
   countdownOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(2, 3, 8, 0.92)',
+    backgroundColor: 'rgba(8, 30, 80, 0.92)',
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 100,
@@ -1374,7 +1398,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   countdownTitle: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 14,
     fontWeight: '900',
     letterSpacing: 4,
@@ -1382,14 +1406,14 @@ const styles = StyleSheet.create({
   countdownDivider: {
     width: 40,
     height: 2,
-    backgroundColor: '#FFD700',
+    backgroundColor: '#FFD23F',
     marginVertical: 16,
     borderRadius: 1,
   },
   countdownText: {
     color: '#FFFFFF',
-    fontSize: 26,
-    fontWeight: '900',
+    fontSize: 30,
+    fontFamily: TITLE_FONT,
     textAlign: 'center',
   },
   goalOverlay: {
@@ -1413,14 +1437,15 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.5,
     shadowRadius: 20,
     elevation: 15,
-    backgroundColor: '#060814',
+    backgroundColor: '#1559C9',
     padding: 10,
     marginBottom: 16,
   },
   goalBannerTitle: {
-    color: '#FFD700',
-    fontSize: 42,
-    fontWeight: '900',
+    color: '#FFD23F',
+    fontSize: 46,
+    fontFamily: TITLE_FONT,
+    textAlign: 'center',
     marginBottom: 24,
     letterSpacing: 2,
     textShadowColor: 'rgba(0, 0, 0, 0.6)',
@@ -1434,20 +1459,20 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   commentaryBalloon: {
-    backgroundColor: 'rgba(22, 28, 54, 0.7)',
+    backgroundColor: 'rgba(8, 36, 104, 0.7)',
     borderWidth: 1.5,
     borderColor: 'rgba(255, 215, 0, 0.25)',
     borderRadius: 18,
     padding: 16,
     width: '85%',
     marginTop: 24,
-    shadowColor: '#FFD700',
+    shadowColor: '#FFD23F',
     shadowOpacity: 0.1,
     shadowRadius: 10,
     elevation: 4,
   },
   commentaryText: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 13,
     fontWeight: '700',
     textAlign: 'center',

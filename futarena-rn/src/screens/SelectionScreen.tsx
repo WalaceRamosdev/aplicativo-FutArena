@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, ScrollView, Image, FlatList, Dimensions, StatusBar } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { C, SKY_GRADIENT, TITLE_FONT } from '../theme';
 import { Team } from '../types';
 import { getLeagueTeams, getLeagueName } from '../teams';
 import { SoundManager } from '../sound';
+import { getBadgeSource } from '../badges';
 
 const { width, height } = Dimensions.get('window');
 
@@ -19,6 +21,7 @@ export const TeamShield = React.memo(function TeamShield({ team, size = 'md' }: 
   };
 
   const currentSize = sizeMap[size];
+  const badgeSource = getBadgeSource(team.badge);
 
   return (
     <LinearGradient
@@ -45,9 +48,9 @@ export const TeamShield = React.memo(function TeamShield({ team, size = 'md' }: 
           },
         ]}
       >
-        {!imageError ? (
+        {badgeSource && !imageError ? (
           <Image
-            source={{ uri: team.badge }}
+            source={badgeSource}
             style={{ width: currentSize.img, height: currentSize.img, resizeMode: 'contain' }}
             onError={() => setImageError(true)}
           />
@@ -97,7 +100,7 @@ const getTeamStars = (overall: number) => {
 };
 
 interface SelectionScreenProps {
-  mode: 'quick' | 'arcade' | 'worldcup';
+  mode: 'quick' | 'arcade';
   onBack: () => void;
   onSelectTeams: (teams: Team[], leagueId: string) => void;
 }
@@ -107,22 +110,17 @@ export default function SelectionScreen({ mode, onBack, onSelectTeams }: Selecti
   const [teamsList, setTeamsList] = useState<Team[]>([]);
   const [selectedTeams, setSelectedTeams] = useState<Team[]>([]);
 
-  const leagues = mode === 'worldcup'
-    ? [{ id: 'worldcup', name: 'Copa do Mundo' }]
-    : [
-        { id: 'brasileirao', name: 'Brasileirão' },
-        { id: 'libertadores', name: 'Libertadores' },
-        { id: 'paulista', name: 'Paulistão' },
-        { id: 'carioca', name: 'Cariocão' },
-        { id: 'gaucho', name: 'Gauchão' },
-        { id: 'mineiro', name: 'Mineiro' },
-      ];
-
-  useEffect(() => {
-    if (mode === 'worldcup') {
-      setSelectedLeague('worldcup');
-    }
-  }, [mode]);
+  const leagues = [
+    { id: 'brasileirao', name: 'Brasileirão' },
+    { id: 'libertadores', name: 'Libertadores' },
+    { id: 'paulista', name: 'Paulistão' },
+    { id: 'carioca', name: 'Cariocão' },
+    { id: 'gaucho', name: 'Gauchão' },
+    { id: 'mineiro', name: 'Mineiro' },
+    { id: 'paranaense', name: 'Paranaense' },
+    // Seleções não formam campeonato: aparecem só na Partida Rápida
+    ...(mode === 'quick' ? [{ id: 'selecoes', name: 'Seleções' }] : []),
+  ];
 
   useEffect(() => {
     setTeamsList(getLeagueTeams(selectedLeague));
@@ -166,7 +164,8 @@ export default function SelectionScreen({ mode, onBack, onSelectTeams }: Selecti
       case 'carioca': return '🏖️ ';
       case 'gaucho': return '🧉 ';
       case 'mineiro': return '⛰️ ';
-      case 'worldcup': return '🌍 ';
+      case 'paranaense': return '🌲 ';
+      case 'selecoes': return '🌍 ';
       default: return '⚽ ';
     }
   };
@@ -242,12 +241,12 @@ export default function SelectionScreen({ mode, onBack, onSelectTeams }: Selecti
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#02040a" />
+      <StatusBar barStyle="light-content" backgroundColor="#0E2A5C" />
 
       {/* Stadium Perspective Background */}
       <View style={styles.stadiumBg}>
         <LinearGradient
-          colors={['#02040a', '#060e22', '#052210']}
+          colors={SKY_GRADIENT}
           style={StyleSheet.absoluteFillObject}
         />
         <View style={styles.floodlightBeamLeft} />
@@ -297,7 +296,7 @@ export default function SelectionScreen({ mode, onBack, onSelectTeams }: Selecti
 
             {/* Glory Card */}
             <View style={styles.consoleCardGlory}>
-              <View style={[styles.hexBadge, { borderColor: '#FFD700', shadowColor: '#FFD700' }]}>
+              <View style={[styles.hexBadge, { borderColor: '#FFD23F', shadowColor: '#FFD23F' }]}>
                 <View style={styles.hexBadgeGloss} />
                 <Text style={styles.gloryTrophy}>🏆</Text>
               </View>
@@ -311,8 +310,7 @@ export default function SelectionScreen({ mode, onBack, onSelectTeams }: Selecti
       {/* BOTTOM SECTION: Selection lists */}
       <View style={styles.selectionSection}>
         {/* League Horizontal Picker */}
-        {mode !== 'worldcup' && (
-          <View style={styles.leaguesWrapper}>
+        <View style={styles.leaguesWrapper}>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.leaguesScroll}>
               {leagues.map((league) => {
                 const isSelected = selectedLeague === league.id;
@@ -331,7 +329,6 @@ export default function SelectionScreen({ mode, onBack, onSelectTeams }: Selecti
               })}
             </ScrollView>
           </View>
-        )}
 
         {/* Teams List (Grid) */}
         <View style={styles.listWrapper}>
@@ -376,7 +373,7 @@ export default function SelectionScreen({ mode, onBack, onSelectTeams }: Selecti
             activeOpacity={0.85}
           >
             <LinearGradient
-              colors={isStartDisabled ? ['rgba(22, 28, 54, 0.4)', 'rgba(12, 16, 32, 0.4)'] : ['#FFD700', '#FFA000']}
+              colors={isStartDisabled ? ['rgba(8, 36, 104, 0.4)', 'rgba(12, 16, 32, 0.4)'] : ['#FFD23F', '#FFB800']}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.startGameGradient}
@@ -395,7 +392,7 @@ export default function SelectionScreen({ mode, onBack, onSelectTeams }: Selecti
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#02040a',
+    backgroundColor: '#0E2A5C',
   },
   stadiumBg: {
     ...StyleSheet.absoluteFillObject,
@@ -436,7 +433,7 @@ const styles = StyleSheet.create({
     height: 320,
     borderRadius: 160,
     borderWidth: 2.2,
-    borderColor: '#00FF66',
+    borderColor: '#7DFFA0',
   },
   perspectiveLineLeft: {
     position: 'absolute',
@@ -444,7 +441,7 @@ const styles = StyleSheet.create({
     left: '10%',
     width: 2.2,
     height: '100%',
-    backgroundColor: '#00FF66',
+    backgroundColor: '#7DFFA0',
     transform: [{ rotate: '42deg' }],
   },
   perspectiveLineRight: {
@@ -453,7 +450,7 @@ const styles = StyleSheet.create({
     right: '10%',
     width: 2.2,
     height: '100%',
-    backgroundColor: '#00FF66',
+    backgroundColor: '#7DFFA0',
     transform: [{ rotate: '-42deg' }],
   },
   header: {
@@ -466,7 +463,7 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   backButton: {
-    backgroundColor: 'rgba(22, 28, 54, 0.65)',
+    backgroundColor: 'rgba(8, 36, 104, 0.65)',
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 12,
@@ -512,23 +509,23 @@ const styles = StyleSheet.create({
     height: 44,
     backgroundColor: '#0b0f19',
     borderWidth: 2,
-    borderColor: '#FFD700',
+    borderColor: '#FFD23F',
     borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#FFD700',
+    shadowColor: '#FFD23F',
     shadowOpacity: 0.45,
     shadowRadius: 10,
     elevation: 8,
   },
   vsText: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 15,
     fontWeight: '900',
   },
   consoleCard: {
     width: '46%',
-    backgroundColor: 'rgba(6, 9, 20, 0.72)',
+    backgroundColor: 'rgba(8, 30, 80, 0.72)',
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.06)',
     borderRadius: 24,
@@ -542,7 +539,7 @@ const styles = StyleSheet.create({
   consoleCardEmpty: {
     width: '46%',
     height: '75%',
-    backgroundColor: 'rgba(6, 9, 20, 0.45)',
+    backgroundColor: 'rgba(8, 30, 80, 0.45)',
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.04)',
     borderStyle: 'dashed',
@@ -586,7 +583,7 @@ const styles = StyleSheet.create({
     fontSize: 34,
   },
   gloryTitle: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 11,
     fontWeight: '900',
     letterSpacing: 1,
@@ -594,7 +591,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   glorySubtitle: {
-    color: '#8E9AA8',
+    color: '#C4DCFF',
     fontSize: 9.5,
     marginTop: 6,
     textAlign: 'center',
@@ -608,7 +605,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#00E5FF',
+    shadowColor: '#B9FBFF',
     shadowOpacity: 0.25,
     shadowRadius: 14,
     elevation: 8,
@@ -649,7 +646,7 @@ const styles = StyleSheet.create({
     zIndex: 0,
   },
   starsText: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 12,
     marginBottom: 8,
     letterSpacing: 0.5,
@@ -665,7 +662,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   gridHeader: {
-    color: '#8E9AA8',
+    color: '#C4DCFF',
     fontSize: 8.5,
     fontWeight: '900',
     marginBottom: 3,
@@ -696,12 +693,12 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   chemistryLabel: {
-    color: '#8E9AA8',
+    color: '#C4DCFF',
     fontSize: 8,
     fontWeight: '900',
   },
   chemistryValue: {
-    color: '#FFA000',
+    color: '#FFB800',
     fontSize: 8,
     fontWeight: '900',
   },
@@ -714,7 +711,7 @@ const styles = StyleSheet.create({
   },
   chemistryFill: {
     height: '100%',
-    backgroundColor: '#FFA000',
+    backgroundColor: '#FFB800',
     borderRadius: 2,
   },
   cardHeaderBox: {
@@ -725,7 +722,7 @@ const styles = StyleSheet.create({
     paddingTop: 8,
   },
   roleLabelText: {
-    color: '#8E9AA8',
+    color: '#C4DCFF',
     fontSize: 8.5,
     fontWeight: '900',
     letterSpacing: 1.2,
@@ -740,7 +737,7 @@ const styles = StyleSheet.create({
   },
   selectionSection: {
     height: '52%',
-    backgroundColor: 'rgba(6, 8, 20, 0.88)',
+    backgroundColor: 'rgba(8, 30, 80, 0.88)',
     borderTopWidth: 1.8,
     borderColor: 'rgba(255, 255, 255, 0.06)',
     borderTopLeftRadius: 36,
@@ -758,7 +755,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   leaguePill: {
-    backgroundColor: 'rgba(22, 28, 54, 0.5)',
+    backgroundColor: 'rgba(8, 36, 104, 0.5)',
     borderWidth: 1.2,
     borderColor: 'rgba(255, 255, 255, 0.05)',
     borderRadius: 14,
@@ -766,16 +763,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   leaguePillSelected: {
-    borderColor: '#FFD700',
+    borderColor: '#FFD23F',
     backgroundColor: 'rgba(255, 215, 0, 0.08)',
   },
   leaguePillText: {
-    color: '#8E9AA8',
+    color: '#C4DCFF',
     fontSize: 12,
     fontWeight: '800',
   },
   leaguePillTextSelected: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontWeight: '900',
   },
   listWrapper: {
@@ -791,7 +788,7 @@ const styles = StyleSheet.create({
   },
   teamListItem: {
     width: '31.5%',
-    backgroundColor: 'rgba(22, 28, 54, 0.35)',
+    backgroundColor: 'rgba(8, 36, 104, 0.35)',
     borderWidth: 1.2,
     borderColor: 'rgba(255, 255, 255, 0.04)',
     borderRadius: 18,
@@ -801,22 +798,22 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   teamListItemSelected: {
-    borderColor: '#FFD700',
+    borderColor: '#FFD23F',
     backgroundColor: 'rgba(255, 215, 0, 0.12)',
-    shadowColor: '#FFD700',
+    shadowColor: '#FFD23F',
     shadowOpacity: 0.35,
     shadowRadius: 10,
     elevation: 4,
   },
   teamListItemText: {
-    color: '#8E9AA8',
+    color: '#C4DCFF',
     fontSize: 10,
     fontWeight: '800',
     marginTop: 6,
     textAlign: 'center',
   },
   teamListItemTextSelected: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontWeight: '900',
   },
   footer: {
@@ -828,7 +825,7 @@ const styles = StyleSheet.create({
     width: '100%',
     borderRadius: 18,
     overflow: 'hidden',
-    shadowColor: '#FFD700',
+    shadowColor: '#FFD23F',
     shadowOpacity: 0.3,
     shadowOffset: { width: 0, height: 6 },
     shadowRadius: 12,

@@ -8,6 +8,12 @@ import ResultScreen from './src/screens/ResultScreen';
 import ChampionScreen from './src/screens/ChampionScreen';
 import StatsScreen from './src/screens/StatsScreen';
 import HistoryScreen from './src/screens/HistoryScreen';
+import ShopScreen from './src/screens/ShopScreen';
+import ChallengesScreen from './src/screens/ChallengesScreen';
+import { useFonts, LilitaOne_400Regular } from '@expo-google-fonts/lilita-one';
+import { LinearGradient } from 'expo-linear-gradient';
+import { ProgressManager, useProfile, RewardSummary } from './src/progress';
+import { SKY_GRADIENT, C } from './src/theme';
 import { Team, Standings, RoundMatch } from './src/types';
 import {
   generateLeagueSchedule,
@@ -27,11 +33,16 @@ type Screen =
   | 'result'
   | 'champion'
   | 'history'
-  | 'stats';
+  | 'stats'
+  | 'shop'
+  | 'challenges';
 
 export default function App() {
+  const [fontsLoaded, fontError] = useFonts({ LilitaOne_400Regular });
+  const profile = useProfile();
+  const [rewards, setRewards] = useState<RewardSummary | null>(null);
   const [currentScreen, setCurrentScreen] = useState<Screen>('menu');
-  const [gameMode, setGameMode] = useState<'quick' | 'arcade' | 'worldcup'>('quick');
+  const [gameMode, setGameMode] = useState<'quick' | 'arcade'>('quick');
 
   // Seleções e Partida Ativa
   const [selectedTeams, setSelectedTeams] = useState<Team[]>([]);
@@ -48,7 +59,8 @@ export default function App() {
   const [currentRound, setCurrentRound] = useState(0);
   const [schedule, setSchedule] = useState<RoundMatch[][]>([]);
   const [standings, setStandings] = useState<Standings>({});
-  const [coins, setCoins] = useState(150); // Moedas iniciais de incentivo
+  // Moedas agora são uma carteira única do jogador (progress.ts)
+  const coins = profile?.coins ?? 0;
   const [overallBoosts, setOverallBoosts] = useState<Record<string, number>>({});
 
   // Partida Concluída Result State
@@ -74,7 +86,11 @@ export default function App() {
       const saved = await StorageManager.getArcadeProgress();
       if (saved) {
         const team = findTeamById(saved.userTeamId);
-        if (team && saved.currentRound < saved.schedule.length) {
+        // Campanhas antigas (Copa do Mundo, ou com times que saíram na temporada 2027) não continuam
+        const allTeamsExist = (saved.schedule || []).every((round: RoundMatch[]) =>
+          round.every(m => findTeamById(m.home) && findTeamById(m.away))
+        );
+        if (team && saved.currentLeague !== 'worldcup' && allTeamsExist && saved.currentRound < saved.schedule.length) {
           setHasSavedProgress(true);
           setSavedProgressInfo(
             `Rodada ${saved.currentRound + 1}/${saved.schedule.length} com ${team.name}`
@@ -93,7 +109,7 @@ export default function App() {
   };
 
   // 2. Transições e Seleções de Modos
-  const handleStartGameMode = (mode: 'quick' | 'arcade' | 'worldcup') => {
+  const handleStartGameMode = (mode: 'quick' | 'arcade') => {
     setGameMode(mode);
     setSelectedTeams([]);
     setCurrentScreen('selection');
@@ -104,13 +120,12 @@ export default function App() {
     if (saved) {
       const team = findTeamById(saved.userTeamId);
       if (team) {
-        setGameMode(saved.currentLeague === 'worldcup' ? 'worldcup' : 'arcade');
+        setGameMode('arcade');
         setUserTeam(team);
         setCurrentLeague(saved.currentLeague);
         setCurrentRound(saved.currentRound);
         setSchedule(saved.schedule);
         setStandings(saved.standings);
-        setCoins(saved.coins);
         setOverallBoosts(saved.overallBoosts);
         setCurrentScreen('arcade_dashboard');
       }
@@ -128,7 +143,7 @@ export default function App() {
       });
       setCurrentScreen('match');
     } else {
-      // Modos Campeonato ou Copa do Mundo geram nova tabela
+      // Modo Campeonato gera nova tabela
       const team = teams[0];
       setUserTeam(team);
 
@@ -146,7 +161,6 @@ export default function App() {
       setCurrentRound(0);
       setSchedule(newSchedule);
       setStandings(newStandings);
-      setCoins(150);
       setOverallBoosts(initialBoosts);
 
       // Salva imediatamente no banco local
@@ -156,7 +170,7 @@ export default function App() {
         currentLeague: leagueId,
         schedule: newSchedule,
         standings: newStandings,
-        coins: 150,
+        coins,
         overallBoosts: initialBoosts,
       });
 
@@ -172,14 +186,13 @@ export default function App() {
     const currentBoost = overallBoosts[userTeam.id] || 0;
     const cost = 100 + currentBoost * 50;
 
-    if (coins >= cost) {
+    if (await ProgressManager.spendCoins(cost)) {
       const newCoins = coins - cost;
       const newBoosts = {
         ...overallBoosts,
         [userTeam.id]: currentBoost + 1,
       };
 
-      setCoins(newCoins);
       setOverallBoosts(newBoosts);
 
       await StorageManager.saveArcadeProgress({
@@ -279,16 +292,17 @@ export default function App() {
     const userGoals = isHome ? userScoreHome : userScoreAway;
     const oppGoals = isHome ? userScoreAway : userScoreHome;
 
-    let earnedCoins = 50; // base
-    if (userGoals > oppGoals) earnedCoins += 100 + (userGoals - oppGoals) * 20;
-    else if (userGoals === oppGoals) earnedCoins += 30;
-    earnedCoins += userGoals * 10;
-
-    const newCoins = coins + earnedCoins;
+    const simRewards = await ProgressManager.recordMatch({
+      mode: 'arcade',
+      goalsFor: userGoals,
+      goalsAgainst: oppGoals,
+      simulated: true,
+    });
+    setRewards(simRewards);
+    const newCoins = coins + simRewards.coins;
 
     setStandings(updatedStandings);
     setSchedule(updatedSchedule);
-    setCoins(newCoins);
 
     // Salva progresso da simulação
     const nextRound = currentRound + 1;
@@ -356,8 +370,19 @@ export default function App() {
     if (!activeMatch) return;
 
     setMatchResult({ score1, score2, wasTurnaround, hadLateGoal });
+    setRewards(null);
 
     if (gameMode === 'quick') {
+      // No modo rápido o time do jogador é o primeiro escolhido
+      setRewards(
+        await ProgressManager.recordMatch({
+          mode: 'quick',
+          goalsFor: score1,
+          goalsAgainst: score2,
+          wasTurnaround,
+          hadLateGoal,
+        })
+      );
       // Registra no histórico global
       await StorageManager.addMatch({
         team1: activeMatch.team1.id,
@@ -431,16 +456,18 @@ export default function App() {
       const userGoals = isHome ? score1 : score2;
       const oppGoals = isHome ? score2 : score1;
 
-      let earnedCoins = 50; // taxa base
-      if (userGoals > oppGoals) earnedCoins += 100 + (userGoals - oppGoals) * 20;
-      else if (userGoals === oppGoals) earnedCoins += 30;
-      earnedCoins += userGoals * 10;
-
-      const newCoins = coins + earnedCoins;
+      const matchRewards = await ProgressManager.recordMatch({
+        mode: 'arcade',
+        goalsFor: userGoals,
+        goalsAgainst: oppGoals,
+        wasTurnaround,
+        hadLateGoal,
+      });
+      setRewards(matchRewards);
+      const newCoins = coins + matchRewards.coins;
 
       setStandings(updatedStandings);
       setSchedule(updatedSchedule);
-      setCoins(newCoins);
 
       // Registra partida no histórico global
       const oppId = isHome
@@ -507,6 +534,7 @@ export default function App() {
     const winnerTeam = findTeamById(winnerId);
 
     if (winnerTeam) {
+      if (userTeam && winnerId === userTeam.id) ProgressManager.recordChampion();
       setUserTeam(winnerTeam);
       // Apaga o campeonato do storage pois foi finalizado
       StorageManager.clearArcadeProgress().then(() => {
@@ -527,6 +555,11 @@ export default function App() {
     setCurrentScreen('menu');
   };
 
+  // Espera a fonte dos títulos (ou o erro dela) para não piscar a tela
+  if (!fontsLoaded && !fontError) {
+    return <LinearGradient colors={SKY_GRADIENT} style={{ flex: 1 }} />;
+  }
+
   // 8. Renderizador de Telas Rígido
   return (
     <View style={styles.appContainer}>
@@ -536,6 +569,8 @@ export default function App() {
           onContinueArcade={handleContinueArcade}
           onViewStats={() => setCurrentScreen('stats')}
           onViewHistory={() => setCurrentScreen('history')}
+          onOpenShop={() => setCurrentScreen('shop')}
+          onOpenChallenges={() => setCurrentScreen('challenges')}
           hasSavedProgress={hasSavedProgress}
           savedProgressInfo={savedProgressInfo}
           onDeleteSavedProgress={async () => {
@@ -593,7 +628,8 @@ export default function App() {
           wasTurnaround={matchResult.wasTurnaround}
           hadLateGoal={matchResult.hadLateGoal}
           standings={standings}
-          userTeamId={userTeam?.id}
+          userTeamId={gameMode === 'arcade' ? userTeam?.id : undefined}
+          rewards={rewards}
           onNextAction={handleResultNext}
           onBackMenu={handleBackToMenu}
         />
@@ -611,6 +647,10 @@ export default function App() {
       {currentScreen === 'stats' && <StatsScreen onBack={handleBackToMenu} />}
 
       {currentScreen === 'history' && <HistoryScreen onBack={handleBackToMenu} />}
+
+      {currentScreen === 'shop' && <ShopScreen onBack={handleBackToMenu} />}
+
+      {currentScreen === 'challenges' && <ChallengesScreen onBack={handleBackToMenu} />}
     </View>
   );
 }
@@ -618,6 +658,6 @@ export default function App() {
 const styles = StyleSheet.create({
   appContainer: {
     flex: 1,
-    backgroundColor: '#0A0A0A',
+    backgroundColor: C.sky,
   },
 });

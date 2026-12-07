@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, ScrollView, FlatList, StatusBar } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { C, SKY_GRADIENT, TITLE_FONT } from '../theme';
 import { Team, Standings, RoundMatch } from '../types';
 import { TeamShield } from './SelectionScreen';
 import { findTeamById, getLeagueName } from '../teams';
@@ -90,11 +91,11 @@ export default function ArcadeDashboardScreen({
   const { difficultyText, difficultyColor } = useMemo(() => {
     const opponentOverall = opponent ? opponent.overall : 75;
     const ovrDiff = currentOvr - opponentOverall;
-    if (ovrDiff > 5) return { difficultyText: 'FAVORITO 👍', difficultyColor: '#00FF66' };
+    if (ovrDiff > 5) return { difficultyText: 'FAVORITO 👍', difficultyColor: '#7DFFA0' };
     if (ovrDiff < -5) return { difficultyText: 'DESAFIO MÁXIMO 🔥', difficultyColor: '#FF007F' };
     if (ovrDiff < 0) return { difficultyText: 'JOGO DIFÍCIL ⚠️', difficultyColor: '#FF8A00' };
-    if (ovrDiff > 0) return { difficultyText: 'LIGEIRO FAVORITISMO 📈', difficultyColor: '#00E5FF' };
-    return { difficultyText: 'EQUILIBRADO ⚖️', difficultyColor: '#FFD700' };
+    if (ovrDiff > 0) return { difficultyText: 'LIGEIRO FAVORITISMO 📈', difficultyColor: '#B9FBFF' };
+    return { difficultyText: 'EQUILIBRADO ⚖️', difficultyColor: '#FFD23F' };
   }, [currentOvr, opponent]);
 
   const handlePressSimulate = () => {
@@ -109,14 +110,14 @@ export default function ArcadeDashboardScreen({
 
   return (
     <LinearGradient
-      colors={['#060814', '#020308']}
+      colors={SKY_GRADIENT}
       style={styles.container}
     >
-      <StatusBar barStyle="light-content" backgroundColor="#060814" />
+      <StatusBar barStyle="light-content" backgroundColor="#1559C9" />
 
       {/* Dynamic Header Banner reflecting team secondary color */}
       <LinearGradient
-        colors={[userTeam.primaryColor + '20', 'rgba(6, 8, 20, 0.95)']}
+        colors={[userTeam.primaryColor + '20', 'rgba(8, 36, 104, 0.6)']}
         start={{ x: 0, y: 0 }}
         end={{ x: 0, y: 1 }}
         style={styles.headerBanner}
@@ -140,7 +141,7 @@ export default function ArcadeDashboardScreen({
             <Text style={styles.profileTeamName}>{userTeam.name}</Text>
             <View style={styles.profileSubRow}>
               <LinearGradient
-                colors={['#FFD700', '#FFA000']}
+                colors={['#FFD23F', '#FFB800']}
                 style={styles.ovrPill}
               >
                 <Text style={styles.ovrText}>OVR {currentOvr}</Text>
@@ -174,7 +175,7 @@ export default function ArcadeDashboardScreen({
         >
           {coins >= upgradeCost && currentOvr < 99 ? (
             <LinearGradient
-              colors={['#FFD700', '#FFA000']}
+              colors={['#FFD23F', '#FFB800']}
               style={styles.upgradeBtnGradient}
             >
               <Text style={styles.upgradeBtnText}>EVOLUIR</Text>
@@ -255,7 +256,7 @@ export default function ArcadeDashboardScreen({
               <View style={styles.actionButtons}>
                 <TouchableOpacity style={styles.playButton} onPress={handlePressPlay} activeOpacity={0.85}>
                   <LinearGradient
-                    colors={['#FFD700', '#FFA000']}
+                    colors={['#FFD23F', '#FFB800']}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                     style={styles.playButtonGradient}
@@ -307,7 +308,7 @@ export default function ArcadeDashboardScreen({
           {/* Zone Legend Row de Alto Impacto Competitivo */}
           <View style={styles.legendRow}>
             <View style={styles.legendItem}>
-              <View style={[styles.legendIndicatorDot, { backgroundColor: '#00FF66' }]} />
+              <View style={[styles.legendIndicatorDot, { backgroundColor: '#7DFFA0' }]} />
               <Text style={styles.legendText}>G4 (Champions Cup)</Text>
             </View>
             <View style={styles.legendItem}>
@@ -397,7 +398,7 @@ const styles = StyleSheet.create({
   backButton: {
     paddingVertical: 6,
     paddingHorizontal: 12,
-    backgroundColor: 'rgba(22, 28, 54, 0.6)',
+    backgroundColor: 'rgba(8, 36, 104, 0.6)',
     borderRadius: 10,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.08)',
@@ -408,7 +409,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   leagueNameText: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 14,
     fontWeight: '900',
     letterSpacing: 2,
@@ -419,19 +420,19 @@ const styles = StyleSheet.create({
   coinBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(22, 28, 54, 0.6)',
+    backgroundColor: 'rgba(8, 36, 104, 0.6)',
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: 14,
     borderWidth: 1.5,
-    borderColor: '#FFD700',
+    borderColor: '#FFD23F',
   },
   coinIcon: {
     fontSize: 14,
     marginRight: 4,
   },
   coinCountText: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 13,
     fontWeight: '900',
   },
@@ -472,19 +473,19 @@ const styles = StyleSheet.create({
     fontWeight: '900',
   },
   positionText: {
-    color: '#A2A8C4',
+    color: '#D4E6FF',
     fontSize: 12,
     fontWeight: '600',
   },
   positionBold: {
-    color: '#00E5FF',
+    color: '#B9FBFF',
     fontWeight: '800',
   },
   upgradePanel: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: 'rgba(22, 28, 54, 0.45)',
+    backgroundColor: 'rgba(8, 36, 104, 0.45)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.06)',
     marginHorizontal: 16,
@@ -497,13 +498,13 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   upgradeTitle: {
-    color: '#00E5FF',
+    color: '#B9FBFF',
     fontSize: 12,
     fontWeight: '900',
     letterSpacing: 1,
   },
   upgradeSubtitle: {
-    color: '#A2A8C4',
+    color: '#D4E6FF',
     fontSize: 10,
     marginTop: 4,
     lineHeight: 14,
@@ -565,22 +566,22 @@ const styles = StyleSheet.create({
   },
   tabActive: {
     borderBottomWidth: 2.5,
-    borderColor: '#FFD700',
+    borderColor: '#FFD23F',
   },
   tabText: {
-    color: '#8E9AA8',
+    color: '#C4DCFF',
     fontSize: 12,
     fontWeight: '900',
     letterSpacing: 1,
   },
   tabTextActive: {
-    color: '#FFD700',
+    color: '#FFD23F',
   },
   scrollContent: {
     padding: 16,
   },
   matchupCard: {
-    backgroundColor: 'rgba(22, 28, 54, 0.45)',
+    backgroundColor: 'rgba(8, 36, 104, 0.45)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.06)',
     borderRadius: 24,
@@ -623,7 +624,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   matchupOvrText: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 11,
     fontWeight: '800',
     marginTop: 4,
@@ -641,7 +642,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 12,
   },
   matchupVs: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 16,
     fontWeight: '900',
     textShadowColor: 'rgba(255, 215, 0, 0.3)',
@@ -690,7 +691,7 @@ const styles = StyleSheet.create({
     marginLeft: 4,
   },
   otherMatchesContainer: {
-    backgroundColor: 'rgba(22, 28, 54, 0.35)',
+    backgroundColor: 'rgba(8, 36, 104, 0.35)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.05)',
     borderRadius: 20,
@@ -729,7 +730,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255, 215, 0, 0.2)',
   },
   otherMatchScore: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 12,
     fontWeight: '900',
     width: 44,
@@ -754,7 +755,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255, 255, 255, 0.08)',
   },
   colHeader: {
-    color: '#8E9AA8',
+    color: '#C4DCFF',
     fontSize: 10,
     fontWeight: '900',
     letterSpacing: 1,
@@ -777,13 +778,13 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   indicatorG4: {
-    backgroundColor: '#00FF66',
+    backgroundColor: '#7DFFA0',
   },
   indicatorZ4: {
     backgroundColor: '#FF3B30',
   },
   indicatorUser: {
-    backgroundColor: '#FFD700',
+    backgroundColor: '#FFD23F',
   },
   colPos: {
     width: 30,
@@ -819,7 +820,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   colText: {
-    color: '#A2A8C4',
+    color: '#D4E6FF',
     fontSize: 12,
   },
   textBold: {
@@ -827,10 +828,10 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   textGold: {
-    color: '#FFD700',
+    color: '#FFD23F',
   },
   textG4: {
-    color: '#00FF66',
+    color: '#7DFFA0',
     fontWeight: 'bold',
   },
   textZ4: {
@@ -838,7 +839,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   textPositiveSG: {
-    color: '#00FF66',
+    color: '#7DFFA0',
   },
   textNegativeSG: {
     color: '#FF3B30',
@@ -858,7 +859,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(0, 229, 255, 0.2)',
   },
   upgradeLevelText: {
-    color: '#00E5FF',
+    color: '#B9FBFF',
     fontSize: 8,
     fontWeight: '900',
     letterSpacing: 0.5,
@@ -870,8 +871,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1.5,
-    borderColor: '#FFD700',
-    shadowColor: '#FFD700',
+    borderColor: '#FFD23F',
+    shadowColor: '#FFD23F',
     shadowOpacity: 0.5,
     shadowRadius: 6,
     elevation: 3,
@@ -892,7 +893,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   difficultyLabel: {
-    color: '#8E9AA8',
+    color: '#C4DCFF',
     fontSize: 9.5,
     fontWeight: '900',
     letterSpacing: 1,
@@ -922,7 +923,7 @@ const styles = StyleSheet.create({
     borderRadius: 3,
   },
   legendText: {
-    color: '#8E9AA8',
+    color: '#C4DCFF',
     fontSize: 9,
     fontWeight: '800',
     letterSpacing: 0.5,

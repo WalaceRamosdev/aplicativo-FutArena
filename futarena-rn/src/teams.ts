@@ -2,9 +2,7 @@ import { Team } from './types';
 
 export const brazilianTeams: Team[] = [
   { id: "palmeiras", name: "Palmeiras", shortName: "PAL", badge: "https://logodetimes.com/times/palmeiras/logo-palmeiras-256.png", primaryColor: "#FFFFFF", secondaryColor: "#006437", overall: 89 },
-  { id: "botafogo", name: "Botafogo", shortName: "BOT", badge: "https://logodetimes.com/times/botafogo/logo-botafogo-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 70 },
   { id: "flamengo", name: "Flamengo", shortName: "FLA", badge: "https://logodetimes.com/times/flamengo/logo-flamengo-256.png", primaryColor: "#FFFFFF", secondaryColor: "#E31D1A", overall: 92 },
-  { id: "internacional", name: "Internacional", shortName: "INT", badge: "https://logodetimes.com/times/internacional/logo-internacional-256.png", primaryColor: "#FFFFFF", secondaryColor: "#E31D1A", overall: 60 },
   { id: "saopaulo", name: "São Paulo", shortName: "SAO", badge: "https://logodetimes.com/times/sao-paulo/logo-sao-paulo-256.png", primaryColor: "#FFFFFF", secondaryColor: "#FF0000", overall: 68 },
   { id: "corinthians", name: "Corinthians", shortName: "COR", badge: "https://logodetimes.com/times/corinthians/logo-do-corinthians-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 65 },
   { id: "bahia", name: "Bahia", shortName: "BAH", badge: "https://logodetimes.com/times/bahia/logo-bahia-256.png", primaryColor: "#FFFFFF", secondaryColor: "#005CAB", overall: 69 },
@@ -19,8 +17,10 @@ export const brazilianTeams: Team[] = [
   { id: "santos", name: "Santos", shortName: "SAN", badge: "https://logodetimes.com/times/santos/logo-santos-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 60 },
   { id: "mirassol", name: "Mirassol", shortName: "MIR", badge: "https://logodetimes.com/times/mirassol/logo-mirassol-atualizado-256.png", primaryColor: "#FFFFFF", secondaryColor: "#FFD700", overall: 65 },
   { id: "coritiba", name: "Coritiba", shortName: "CFC", badge: "https://logodetimes.com/times/coritiba/logo-coritiba-256.png", primaryColor: "#FFFFFF", secondaryColor: "#006B3F", overall: 60 },
-  { id: "chapecoense", name: "Chapecoense", shortName: "CHA", badge: "https://logodetimes.com/times/chapecoense/logo-chapecoense-256.png", primaryColor: "#FFFFFF", secondaryColor: "#006B3F", overall: 58 },
-  { id: "remo", name: "Remo", shortName: "REM", badge: "https://logodetimes.com/times/remo/logo-remo-256.png", primaryColor: "#FFFFFF", secondaryColor: "#161923", overall: 55 }
+  { id: "fortaleza", name: "Fortaleza", shortName: "FOR", badge: "https://logodetimes.com/times/fortaleza/logo-fortaleza-256.png", primaryColor: "#FFFFFF", secondaryColor: "#0047AB", overall: 66 },
+  { id: "novorizontino", name: "Novorizontino", shortName: "NOV", badge: "https://logodetimes.com/times/gremio-novorizontino/logo-gremio-novorizontino-256.png", primaryColor: "#FFFFFF", secondaryColor: "#FFF200", overall: 62 },
+  { id: "juventude", name: "Juventude", shortName: "JUV", badge: "https://logodetimes.com/times/juventude/logo-juventude-256.png", primaryColor: "#FFFFFF", secondaryColor: "#006437", overall: 60 },
+  { id: "vilanova", name: "Vila Nova", shortName: "VNO", badge: "https://logodetimes.com/times/vila-nova/logo-vila-nova-256.png", primaryColor: "#FFFFFF", secondaryColor: "#E31D1A", overall: 58 }
 ];
 
 export const paulistaTeams: Team[] = [
@@ -33,13 +33,13 @@ export const paulistaTeams: Team[] = [
   { id: "bragantino", name: "Red Bull Bragantino", "shortName": "RBB", badge: "https://logodetimes.com/times/red-bull-bragantino/logo-red-bull-bragantino-256.png", primaryColor: "#FFFFFF", secondaryColor: "#E31D1A", overall: 74 },
   { id: "mirassol", name: "Mirassol", shortName: "MIR", badge: "https://logodetimes.com/times/mirassol/logo-mirassol-atualizado-256.png", primaryColor: "#FFFFFF", secondaryColor: "#FFD700", overall: 68 },
   { id: "guarani", name: "Guarani", shortName: "GUA", badge: "https://logodetimes.com/times/guarani/logo-guarani-256.png", primaryColor: "#FFFFFF", secondaryColor: "#006437", overall: 64 },
-  { id: "pontepreta", name: "Ponte Preta", shortName: "PON", badge: "https://logodetimes.com/times/ponte-preta/logo-ponte-preta-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 64 },
-  { id: "veloclube", name: "Velo Clube", shortName: "VEL", badge: "https://logodetimes.com/times/velo-clube/logo-velo-clube-256.png", primaryColor: "#FFFFFF", secondaryColor: "#FF0000", overall: 60 },
   { id: "portuguesa", name: "Portuguesa", shortName: "POR", badge: "https://logodetimes.com/times/portuguesa/logo-portuguesa-256.png", primaryColor: "#FFFFFF", secondaryColor: "#00834B", overall: 63 },
   { id: "botafogosp", name: "Botafogo-SP", shortName: "BSP", badge: "https://logodetimes.com/times/botafogo-sp/logo-botafogo-sp-256.png", primaryColor: "#FFFFFF", secondaryColor: "#FF0000", overall: 65 },
   { id: "primavera", name: "Primavera", shortName: "PRI", badge: "https://logodetimes.com/times/primavera-sp/logo-primavera-sp-256.png", primaryColor: "#FFFFFF", secondaryColor: "#FF0000", overall: 58 },
   { id: "noroeste", name: "Noroeste", shortName: "NOR", badge: "https://upload.wikimedia.org/wikipedia/pt/3/36/EC_Noroeste.PNG", primaryColor: "#FFFFFF", secondaryColor: "#FF0000", overall: 59 },
-  { id: "capivariano", name: "Capivariano", shortName: "CAP", badge: "https://logodetimes.com/times/capivariano/logo-capivariano-256.png", primaryColor: "#FFFFFF", secondaryColor: "#FF0000", overall: 58 }
+  { id: "capivariano", name: "Capivariano", shortName: "CAP", badge: "https://logodetimes.com/times/capivariano/logo-capivariano-256.png", primaryColor: "#FFFFFF", secondaryColor: "#FF0000", overall: 58 },
+  { id: "ferroviaria", name: "Ferroviária", shortName: "FER", badge: "https://logodetimes.com/times/ferroviaria/logo-ferroviaria-256.png", primaryColor: "#FFFFFF", secondaryColor: "#7B0024", overall: 62 },
+  { id: "juventus-sp", name: "Juventus-SP", shortName: "JTS", badge: "https://logodetimes.com/times/juventus-sp/logo-juventus-sp-256.png", primaryColor: "#FFFFFF", secondaryColor: "#7B0024", overall: 59 }
 ];
 
 export const cariocaTeams: Team[] = [
@@ -50,11 +50,11 @@ export const cariocaTeams: Team[] = [
   { id: "bangu", name: "Bangu", shortName: "BAN", badge: "https://logodetimes.com/times/bangu/logo-bangu-256.png", primaryColor: "#FFFFFF", secondaryColor: "#E31D1A", overall: 62 },
   { id: "boavista", name: "Boavista", shortName: "BOA", badge: "https://logodetimes.com/times/boavista-rj/logo-boavista-rj-256.png", primaryColor: "#FFFFFF", secondaryColor: "#00834B", overall: 61 },
   { id: "madureira", name: "Madureira", shortName: "MAD", badge: "https://logodetimes.com/times/madureira/logo-madureira-256.png", primaryColor: "#FFFFFF", secondaryColor: "#003893", overall: 60 },
-  { id: "marica", name: "Maricá", shortName: "MAR", badge: "https://logodetimes.com/times/marica-fc/logo-marica-fc-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 58 },
   { id: "novaiguacu", name: "Nova Iguaçu", shortName: "NOV", badge: "https://logodetimes.com/times/nova-iguacu/logo-nova-iguacu-256.png", primaryColor: "#FFFFFF", secondaryColor: "#F36C21", overall: 63 },
   { id: "portuguesarj", "name": "Portuguesa (RJ)", shortName: "POR", badge: "https://logodetimes.com/times/portuguesa-rj/logo-portuguesa-rj-256.png", primaryColor: "#FFFFFF", secondaryColor: "#D0202F", overall: 61 },
   { id: "sampaiocorrea", name: "Sampaio Corrêa", shortName: "SAM", badge: "https://logodetimes.com/times/sampaio-correa-rj/logo-sampaio-correa-rj-256.png", primaryColor: "#FFFFFF", secondaryColor: "#00834B", overall: 60 },
-  { id: "voltaredonda", name: "Volta Redonda", shortName: "VOL", badge: "https://logodetimes.com/times/volta-redonda/logo-volta-redonda-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 64 }
+  { id: "voltaredonda", name: "Volta Redonda", shortName: "VOL", badge: "https://logodetimes.com/times/volta-redonda/logo-volta-redonda-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 64 },
+  { id: "americano", name: "Americano", shortName: "AME", badge: "https://logodetimes.com/times/americano/logo-americano-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 59 }
 ];
 
 export const gauchoTeams: Team[] = [
@@ -64,12 +64,12 @@ export const gauchoTeams: Team[] = [
   { id: "caxias", name: "Caxias", shortName: "CAX", badge: "https://logodetimes.com/times/caxias-do-sul/logo-caxias-do-sul-256.png", primaryColor: "#FFFFFF", secondaryColor: "#7B0024", overall: 64 },
   { id: "ypiranga", name: "Ypiranga", shortName: "YPI", badge: "https://logodetimes.com/times/ypiranga-de-erechim/logo-ypiranga-de-erechim-256.png", primaryColor: "#FFFFFF", secondaryColor: "#006437", overall: 61 },
   { id: "saojose", name: "São José", shortName: "SJO", badge: "https://logodetimes.com/times/sao-jose-rs/logo-sao-jose-rs-256.png", primaryColor: "#FFFFFF", secondaryColor: "#003893", overall: 59 },
-  { id: "avenida", name: "Avenida", shortName: "AVE", badge: "https://logodetimes.com/times/avenida-rs/logo-avenida-rs-256.png", primaryColor: "#FFFFFF", secondaryColor: "#006437", overall: 58 },
   { id: "brasilpelotas", name: "Brasil de Pelotas", shortName: "BRA", badge: "https://logodetimes.com/times/brasil-de-pelotas/logo-brasil-de-pelotas-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 60 },
   { id: "saoluiz", name: "São Luiz", shortName: "SLU", badge: "https://logodetimes.com/times/sao-luiz-rs/logo-sao-luiz-rs-256.png", primaryColor: "#FFFFFF", secondaryColor: "#E31D1A", overall: 56 },
   { id: "guarany", name: "Guarany de Bagé", shortName: "GUA", badge: "https://logodetimes.com/times/guarany-futebol-clube-rs/logo-guarany-futebol-clube-rs-256.png", primaryColor: "#FFFFFF", secondaryColor: "#E31D1A", overall: 56 },
   { id: "monsoon", name: "Monsoon", shortName: "MON", badge: "https://logodetimes.com/times/monsoon-fc/logo-monsoon-fc-256.png", primaryColor: "#FFFFFF", secondaryColor: "#DAA520", overall: 55 },
-  { id: "pelotas", name: "Pelotas", shortName: "PEL", badge: "https://logodetimes.com/times/pelotas/logo-pelotas-256.png", primaryColor: "#FFFFFF", secondaryColor: "#003893", overall: 57 }
+  { id: "passofundo", name: "Passo Fundo", shortName: "PFU", badge: "https://logodetimes.com/times/passo-fundo/logo-passo-fundo-256.png", primaryColor: "#FFFFFF", secondaryColor: "#003893", overall: 58 },
+  { id: "novohamburgo", name: "Novo Hamburgo", shortName: "NHA", badge: "https://logodetimes.com/times/novo-hamburgo/logo-novo-hamburgo-256.png", primaryColor: "#FFFFFF", secondaryColor: "#00834B", overall: 59 }
 ];
 
 export const mineiroTeams: Team[] = [
@@ -77,14 +77,14 @@ export const mineiroTeams: Team[] = [
   { id: "cruzeiro", name: "Cruzeiro", shortName: "CRU", badge: "https://logodetimes.com/times/cruzeiro/logo-cruzeiro-256.png", primaryColor: "#FFFFFF", secondaryColor: "#003DA5", overall: 77 },
   { id: "america", name: "América-MG", shortName: "AMG", badge: "https://logodetimes.com/times/america-mineiro/logo-america-mineiro-256.png", primaryColor: "#FFFFFF", secondaryColor: "#006437", overall: 72 },
   { id: "tombense", name: "Tombense", shortName: "TOM", badge: "https://logodetimes.com/times/tombense/logo-tombense-256.png", primaryColor: "#FFFFFF", secondaryColor: "#E31D1A", overall: 63 },
-  { id: "athletic", name: "Athletic Club", "shortName": "ATH", badge: "https://logodetimes.com/times/athletic-club/logo-athletic-club-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 64 },
   { id: "pousoalegre", name: "Pouso Alegre", shortName: "POU", badge: "https://logodetimes.com/times/pouso-alegre/logo-pouso-alegre-256.png", primaryColor: "#FFFFFF", secondaryColor: "#E31D1A", overall: 59 },
-  { id: "democrata", name: "Democrata GV", shortName: "DEM", badge: "https://logodetimes.com/times/democrata-gv/logo-democrata-gv-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 57 },
   { id: "itabirito", name: "Itabirito", shortName: "ITA", badge: "https://logodetimes.com/times/itabirito/logo-itabirito-256.png", primaryColor: "#FFFFFF", secondaryColor: "#003893", overall: 55 },
   { id: "betim", name: "Betim", shortName: "BET", badge: "https://logodetimes.com/times/betim-futebol/logo-betim-futebol-256.png", primaryColor: "#FFFFFF", secondaryColor: "#D0202F", overall: 56 },
   { id: "north", name: "North EC", shortName: "NOR", badge: "https://logodetimes.com/times/north-esporte-clube/logo-north-esporte-clube-256.png", primaryColor: "#FFFFFF", secondaryColor: "#003366", overall: 56 },
   { id: "uberlandia", name: "Uberlândia", shortName: "UBE", badge: "https://logodetimes.com/times/uberlandia/logo-uberlandia-256.png", primaryColor: "#FFFFFF", secondaryColor: "#00834B", overall: 58 },
-  { id: "urt", name: "URT", shortName: "URT", badge: "https://logodetimes.com/times/urt/logo-urt-256.png", primaryColor: "#FFFFFF", secondaryColor: "#0000FF", overall: 57 }
+  { id: "urt", name: "URT", shortName: "URT", badge: "https://logodetimes.com/times/urt/logo-urt-256.png", primaryColor: "#FFFFFF", secondaryColor: "#0000FF", overall: 57 },
+  { id: "villanova", name: "Villa Nova", shortName: "VIL", badge: "https://logodetimes.com/times/villa-nova/logo-villa-nova-256.png", primaryColor: "#FFFFFF", secondaryColor: "#E31D1A", overall: 58 },
+  { id: "democratasl", name: "Democrata-SL", shortName: "DEM", badge: "https://logodetimes.com/times/democrata-sl/logo-democrata-sl-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 56 }
 ];
 
 export const paranaenseTeams: Team[] = [
@@ -97,59 +97,50 @@ export const paranaenseTeams: Team[] = [
   { id: "cianorte", name: "Cianorte", shortName: "CIA", badge: "https://logodetimes.com/times/cianorte/logo-cianorte-256.png", primaryColor: "#FFFFFF", secondaryColor: "#003893", overall: 60 },
   { id: "azuriz", name: "Azuriz", shortName: "AZU", badge: "https://logodetimes.com/times/azuriz-fc/logo-azuriz-fc-256.png", primaryColor: "#FFFFFF", secondaryColor: "#006437", overall: 59 },
   { id: "saojoseense", name: "São Joseense", shortName: "SJO", badge: "https://logodetimes.com/times/independente-sao-joseense/logo-independente-sao-joseense-256.png", primaryColor: "#FFFFFF", secondaryColor: "#003893", overall: 58 },
-  { id: "andraus", name: "Andraus", shortName: "AND", badge: "https://logodetimes.com/times/andraus-brasil/logo-andraus-brasil-256.png", primaryColor: "#FFFFFF", secondaryColor: "#003893", overall: 57 },
-  { id: "galomaringa", name: "Galo Maringá", shortName: "GAL", badge: "https://logodetimes.com/times/galo-maringa/logo-galo-maringa-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 58 },
-  { id: "fozdoiguacu", name: "Foz do Iguaçu", shortName: "FOZ", badge: "https://logodetimes.com/times/foz-do-iguacu/logo-foz-do-iguacu-256.png", primaryColor: "#FFFFFF", secondaryColor: "#0091CF", overall: 57 }
+  { id: "fozdoiguacu", name: "Foz do Iguaçu", shortName: "FOZ", badge: "https://logodetimes.com/times/foz-do-iguacu/logo-foz-do-iguacu-256.png", primaryColor: "#FFFFFF", secondaryColor: "#0091CF", overall: 57 },
+  { id: "paranaclube", name: "Paraná Clube", shortName: "PRN", badge: "https://logodetimes.com/times/parana-clube/logo-parana-clube-256.png", primaryColor: "#FFFFFF", secondaryColor: "#003893", overall: 61 },
+  { id: "paranavai", name: "Paranavaí", shortName: "PVA", badge: "https://logodetimes.com/times/paranavai/logo-paranavai-256.png", primaryColor: "#FFFFFF", secondaryColor: "#E31D1A", overall: 56 }
 ];
 
 export const libertadoresTeams: Team[] = [
   { id: "flamengo", name: "Flamengo", shortName: "FLA", badge: "https://logodetimes.com/times/flamengo/logo-flamengo-256.png", primaryColor: "#FFFFFF", secondaryColor: "#E31D1A", overall: 92 },
   { id: "fluminense", name: "Fluminense", shortName: "FLU", badge: "https://logodetimes.com/times/fluminense/logo-fluminense-256.png", primaryColor: "#FFFFFF", secondaryColor: "#7B0024", overall: 82 },
-  { id: "botafogo", name: "Botafogo", shortName: "BOT", badge: "https://logodetimes.com/times/botafogo/logo-botafogo-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 85 },
   { id: "cruzeiro", name: "Cruzeiro", shortName: "CRU", badge: "https://logodetimes.com/times/cruzeiro/logo-cruzeiro-256.png", primaryColor: "#FFFFFF", secondaryColor: "#003DA5", overall: 77 },
-  { id: "corinthians", name: "Corinthians", shortName: "COR", badge: "https://upload.wikimedia.org/wikipedia/pt/b/b4/Corinthians_simbolo.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 78 },
   { id: "palmeiras", name: "Palmeiras", shortName: "PAL", badge: "https://logodetimes.com/times/palmeiras/logo-palmeiras-256.png", primaryColor: "#FFFFFF", secondaryColor: "#006437", overall: 85 },
-  { id: "mirassol", name: "Mirassol", shortName: "MIR", badge: "https://logodetimes.com/times/mirassol/logo-mirassol-atualizado-256.png", primaryColor: "#FFFFFF", secondaryColor: "#FFD700", overall: 68 },
   { id: "bahia", name: "Bahia", shortName: "BAH", badge: "https://logodetimes.com/times/bahia/logo-bahia-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 70 },
   { id: "boca-juniors", name: "Boca Juniors", shortName: "BOC", badge: "https://logodetimes.com/times/club-atletico-boca-juniors/club-atletico-boca-juniors-256.png", primaryColor: "#003087", secondaryColor: "#FFD100", overall: 84 },
   { id: "independiente-rivadavia", name: "Independiente Rivadavia", shortName: "IRV", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Independiente_Rivadavia_logo.svg/256px-Independiente_Rivadavia_logo.svg.png", primaryColor: "#002B7F", secondaryColor: "#FFFFFF", overall: 68 },
   { id: "platense", name: "Platense", shortName: "PLA", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Club_Atl%C3%A9tico_Platense.svg/256px-Club_Atl%C3%A9tico_Platense.svg.png", primaryColor: "#FFFFFF", secondaryColor: "#4B2E1E", overall: 70 },
   { id: "rosario-central", name: "Rosário Central", shortName: "ROS", badge: "https://logodetimes.com/times/rosario-central/logo-rosario-central-256.png", primaryColor: "#0033A0", secondaryColor: "#FFD100", overall: 75 },
   { id: "argentinos-juniors", name: "Argentinos Juniors", shortName: "AAJ", badge: "https://logodetimes.com/times/argentinos-juniors/logo-argentinos-juniors-256.png", primaryColor: "#E30613", secondaryColor: "#FFFFFF", overall: 74 },
-  { id: "estudiantes", name: "Estudiantes", shortName: "EST", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Club_Estudiantes_de_La_Plata_logo.svg/256px-Club_Estudiantes_de_La_Plata_logo.svg.png", primaryColor: "#E30613", secondaryColor: "#FFFFFF", overall: 78 },
-  { id: "lanus", name: "Lanús", shortName: "LAN", badge: "https://logodetimes.com/times/lanus/logo-lanus-256.png", primaryColor: "#800000", secondaryColor: "#FFFFFF", overall: 76 },
   { id: "always-ready", name: "Always Ready", shortName: "ALW", badge: "https://cdn.prod.website-files.com/68f550992570ca0322737dc2/693ac671a15cfc0fd4aafa60_always-ready-footylogos.png", primaryColor: "#FFFFFF", secondaryColor: "#E30613", overall: 70 },
   { id: "bolivar", name: "Bolívar", shortName: "BOL", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Club_Bol%C3%ADvar_logo.svg/256px-Club_Bol%C3%ADvar_logo.svg.png", primaryColor: "#009FE3", secondaryColor: "#FFFFFF", overall: 77 },
-  { id: "the-strongest", name: "The Strongest", shortName: "STR", badge: "https://cdn.prod.website-files.com/68f550992570ca0322737dc2/693ac95266c6ab52e3d923a7_the-strongest-footylogos.png", primaryColor: "#FFD100", secondaryColor: "#000000", overall: 76 },
-  { id: "nacional-potosi", name: "Nacional Potosí", shortName: "NPO", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Escudo_Nacional_Potosi.svg/256px-Escudo_Nacional_Potosi.svg.png", primaryColor: "#FFFFFF", secondaryColor: "#E30613", overall: 68 },
   { id: "coquimbo-unido", name: "Coquimbo Unido", shortName: "COQ", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Coquimbo_Unido_logo.svg/256px-Coquimbo_Unido_logo.svg.png", primaryColor: "#FFD100", secondaryColor: "#000000", overall: 71 },
-  { id: "ohiggins", name: "O'Higgins", shortName: "OHI", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/O%27Higgins_de_Rancagua.svg/256px-O%27Higgins_de_Rancagua.svg.png", primaryColor: "#009FE3", secondaryColor: "#FFFFFF", overall: 70 },
-  { id: "u-catolica-cl", name: "Universidad Católica", shortName: "UCA", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/C._D._Universidad_Cat%C3%B3lica_logo.svg/256px-C._D._Universidad_Cat%C3%B3lica_logo.svg.png", primaryColor: "#FFFFFF", secondaryColor: "#0033A0", overall: 74 },
-  { id: "huachipato", name: "Huachipato", shortName: "HUA", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Huachipato_logo.svg/256px-Huachipato_logo.svg.png", primaryColor: "#0033A0", secondaryColor: "#000000", overall: 72 },
-  { id: "santa-fe", name: "Independiente Santa Fe", shortName: "SFE", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Santa_fe_logo.svg/256px-Santa_fe_logo.svg.png", primaryColor: "#E30613", secondaryColor: "#FFFFFF", overall: 75 },
-  { id: "tolima", name: "Deportes Tolima", shortName: "TOL", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Escudo_de_Deportes_Tolima.svg/256px-Escudo_de_Deportes_Tolima.svg.png", primaryColor: "#800000", secondaryColor: "#FFD100", overall: 74 },
-  { id: "medellin", name: "Independiente Medellín", shortName: "DIM", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Deportivo_Independiente_Medell%C3%ADn_logo.svg/256px-Deportivo_Independiente_Medell%C3%ADn_logo.svg.png", primaryColor: "#E30613", secondaryColor: "#0033A0", overall: 73 },
   { id: "junior", name: "Junior Barranquilla", shortName: "JUN", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Logo_Junior_FC.svg/256px-Logo_Junior_FC.svg.png", primaryColor: "#E30613", secondaryColor: "#FFFFFF", overall: 77 },
   { id: "id-valle", name: "Independiente del Valle", shortName: "IDV", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Independiente_del_Valle_2020.svg/256px-Independiente_del_Valle_2020.svg.png", primaryColor: "#000000", secondaryColor: "#0055A4", overall: 82 },
-  { id: "ldu", name: "LDU (Quito)", shortName: "LDU", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/LDU_Quito_logo.svg/256px-LDU_Quito_logo.svg.png", primaryColor: "#FFFFFF", secondaryColor: "#E30613", overall: 81 },
   { id: "u-catolica-ec", name: "Universidad Católica (EC)", shortName: "UCE", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Logo_Club_Deportivo_Universidad_Cat%C3%B3lica_de_Ecuador.svg/256px-Logo_Club_Deportivo_Universidad_Cat%C3%B3lica_de_Ecuador.svg.png", primaryColor: "#0033A0", secondaryColor: "#FFFFFF", overall: 72 },
-  { id: "barcelona-sc", name: "Barcelona de Guayaquil", shortName: "BSC", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Barcelona_Sporting_Club_logo.svg/256px-Barcelona_Sporting_Club_logo.svg.png", primaryColor: "#FFD100", secondaryColor: "#000000", overall: 78 },
-  { id: "cerro-porteno", name: "Cerro Porteño", shortName: "CER", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Cerro_Porte%C3%B1o_logo.svg/256px-Cerro_Porte%C3%B1o_logo.svg.png", primaryColor: "#E30613", secondaryColor: "#0033A0", overall: 79 },
-  { id: "2-de-mayo", name: "2 de Mayo", shortName: "2MY", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Club_Sportivo_2_de_Mayo.svg/256px-Club_Sportivo_2_de_Mayo.svg.png", primaryColor: "#0033A0", secondaryColor: "#FFFFFF", overall: 65 },
-  { id: "guarani-py", name: "Guaraní", shortName: "GUA", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Club_Guaran%C3%AD.svg/256px-Club_Guaran%C3%AD.svg.png", primaryColor: "#FFD100", secondaryColor: "#000000", overall: 73 },
   { id: "libertad", name: "Libertad", shortName: "LIB", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Club_Libertad.svg/256px-Club_Libertad.svg.png", primaryColor: "#000000", secondaryColor: "#FFFFFF", overall: 78 },
   { id: "alianza-lima", name: "Alianza Lima", shortName: "ALI", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Alianza_Lima_logo.svg/256px-Alianza_Lima_logo.svg.png", primaryColor: "#0033A0", secondaryColor: "#FFFFFF", overall: 76 },
-  { id: "cusco-fc", name: "Cusco FC", shortName: "CUS", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Cusco_FC.svg/256px-Cusco_FC.svg.png", primaryColor: "#000000", secondaryColor: "#FFD100", overall: 69 },
-  { id: "sporting-cristal", name: "Sporting Cristal", shortName: "CRI", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Sporting_Cristal_logo.svg/256px-Sporting_Cristal_logo.svg.png", primaryColor: "#009FE3", secondaryColor: "#FFFFFF", overall: 77 },
   { id: "universitario", name: "Universitario", shortName: "UNI", badge: "https://cdn.prod.website-files.com/68f550992570ca0322737dc2/693ac776502b1d5f8a199461_universitario-peru-footylogos.png", primaryColor: "#FFF2CC", secondaryColor: "#800000", overall: 78 },
-  { id: "juventud-lp", name: "Juventud", shortName: "JUV", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Club_Atl%C3%A9tico_Juventud_de_Las_Piedras.svg/256px-Club_Atl%C3%A9tico_Juventud_de_Las_Piedras.svg.png", primaryColor: "#000000", secondaryColor: "#FFFFFF", overall: 64 },
   { id: "liverpool-uru", name: "Liverpool (URU)", shortName: "LIV", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Liverpool_Montevideo_logo.svg/256px-Liverpool_Montevideo_logo.svg.png", primaryColor: "#0033A0", secondaryColor: "#000000", overall: 73 },
-  { id: "nacional-uru", name: "Nacional", shortName: "NAC", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Club_Nacional_de_Football.svg/256px-Club_Nacional_de_Football.svg.png", primaryColor: "#FFFFFF", secondaryColor: "#0033A0", overall: 80 },
   { id: "penarol", name: "Peñarol", shortName: "PEN", badge: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Escudo_C.A._Pe%C3%B1arol.svg/256px-Escudo_C.A._Pe%C3%B1arol.svg.png", primaryColor: "#FFD100", secondaryColor: "#000000", overall: 81 },
   { id: "carabobo", name: "Carabobo", shortName: "CBB", badge: "https://cdn.prod.website-files.com/68f550992570ca0322737dc2/693ac2bee29df4af5c80d62f_carabobo-fc-seeklogo.png", primaryColor: "#800000", secondaryColor: "#FFFFFF", overall: 67 },
   { id: "deportivo-la-guaira", name: "Deportivo La Guaira", shortName: "DLG", badge: "https://cdn.prod.website-files.com/68f550992570ca0322737dc2/693acd4d9f119633ae088c33_Deportivo-la-guaira-footylogos.png", primaryColor: "#FF8C00", secondaryColor: "#000000", overall: 69 },
   { id: "deportivo-tachira", name: "Deportivo Táchira", shortName: "TAC", badge: "https://cdn.prod.website-files.com/68f550992570ca0322737dc2/693aced0d2a8038073cf56e0_Deportivo_T%C3%A1chira_footylogos.png", primaryColor: "#FFD100", secondaryColor: "#000000", overall: 73 },
-  { id: "ucv-fc", name: "Universidad Central", shortName: "UCV", badge: "https://cdn.prod.website-files.com/68f550992570ca0322737dc2/693ae237e9e207c6fec570ea_universidad-central-footylogos.png", primaryColor: "#0033A0", secondaryColor: "#FFFFFF", overall: 65 }
+  { id: "athletico", name: "Athletico-PR", shortName: "CAP", badge: "https://logodetimes.com/times/atletico-paranaense/logo-atletico-paranaense-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 74 },
+  { id: "gremio", name: "Grêmio", shortName: "GRE", badge: "https://logodetimes.com/times/gremio/logo-gremio-256.png", primaryColor: "#FFFFFF", secondaryColor: "#0A5EB0", overall: 75 },
+  { id: "santos", name: "Santos", shortName: "SAN", badge: "https://logodetimes.com/times/santos/logo-santos-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 74 },
+  { id: "belgrano", name: "Belgrano", shortName: "BEL", badge: "https://logodetimes.com/times/belgrano/logo-belgrano-256.png", primaryColor: "#5BC2E7", secondaryColor: "#FFFFFF", overall: 72 },
+  { id: "colo-colo", name: "Colo-Colo", shortName: "CCO", badge: "https://logodetimes.com/times/colo-colo/logo-colo-colo-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 77 },
+  { id: "atletico-nacional", name: "Atlético Nacional", shortName: "NAL", badge: "https://logodetimes.com/times/atletico-nacional/logo-atletico-nacional-256.png", primaryColor: "#FFFFFF", secondaryColor: "#00843D", overall: 79 },
+  { id: "macara", name: "Macará", shortName: "MAC", badge: "https://logodetimes.com/times/macara/logo-macara-256.png", primaryColor: "#FFFFFF", secondaryColor: "#0055A4", overall: 66 },
+  { id: "nacional-py", name: "Nacional (PAR)", shortName: "NAP", badge: "https://logodetimes.com/times/nacional-paraguai/logo-nacional-paraguai-256.png", primaryColor: "#FFFFFF", secondaryColor: "#0033A0", overall: 68 },
+  { id: "olimpia", name: "Olimpia", shortName: "OLI", badge: "https://logodetimes.com/times/olimpia/logo-olimpia-256.png", primaryColor: "#FFFFFF", secondaryColor: "#000000", overall: 76 },
+  { id: "recoleta", name: "Recoleta", shortName: "REC", badge: "https://logodetimes.com/times/recoleta/logo-recoleta-256.png", primaryColor: "#FFFFFF", secondaryColor: "#E30613", overall: 64 },
+  { id: "melgar", name: "Melgar", shortName: "MEL", badge: "https://logodetimes.com/times/melgar/logo-melgar-256.png", primaryColor: "#E30613", secondaryColor: "#000000", overall: 70 },
+  { id: "sport-huancayo", name: "Sport Huancayo", shortName: "HUA", badge: "https://logodetimes.com/times/sport-huancayo/logo-sport-huancayo-256.png", primaryColor: "#E30613", secondaryColor: "#FFFFFF", overall: 65 },
+  { id: "mvd-city-torque", name: "Montevideo City Torque", shortName: "MCT", badge: "https://logodetimes.com/times/montevideo-city-torque/logo-montevideo-city-torque-256.png", primaryColor: "#5BC2E7", secondaryColor: "#FFFFFF", overall: 68 },
+  { id: "metropolitanos", name: "Metropolitanos", shortName: "MET", badge: "https://logodetimes.com/times/metropolitanos/logo-metropolitanos-256.png", primaryColor: "#7B2D8E", secondaryColor: "#FFFFFF", overall: 64 }
 ];
 
 export const internationalTeams: Team[] = [
@@ -221,7 +212,7 @@ export const getLeagueTeams = (leagueId: string): Team[] => {
     case 'gaucho': return gauchoTeams;
     case 'mineiro': return mineiroTeams;
     case 'paranaense': return paranaenseTeams;
-    case 'worldcup': return internationalTeams;
+    case 'selecoes': return internationalTeams; // só na Partida Rápida
     default: return brazilianTeams;
   }
 };
@@ -235,7 +226,7 @@ export const getLeagueName = (leagueId: string): string => {
     case 'gaucho': return 'Gauchão';
     case 'mineiro': return 'Mineiro';
     case 'paranaense': return 'Paranaense';
-    case 'worldcup': return 'Copa do Mundo';
+    case 'selecoes': return 'Seleções';
     default: return 'Campeonato';
   }
 };

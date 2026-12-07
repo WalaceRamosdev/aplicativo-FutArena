@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, FlatList, Alert } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { C, SKY_GRADIENT, TITLE_FONT } from '../theme';
 import { StorageManager } from '../storage';
 import { findTeamById, brazilianTeams, paulistaTeams, cariocaTeams, gauchoTeams, mineiroTeams, paranaenseTeams, libertadoresTeams, internationalTeams } from '../teams';
 import { TeamShield } from './SelectionScreen';
@@ -100,7 +101,7 @@ export default function StatsScreen({ onBack }: StatsScreenProps) {
 
   return (
     <LinearGradient
-      colors={['#060814', '#020308']}
+      colors={SKY_GRADIENT}
       style={styles.container}
     >
       {/* Header */}
@@ -182,7 +183,7 @@ const styles = StyleSheet.create({
   backButton: {
     paddingVertical: 8,
     paddingHorizontal: 12,
-    backgroundColor: 'rgba(22, 28, 54, 0.6)',
+    backgroundColor: 'rgba(8, 36, 104, 0.6)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 10,
@@ -212,7 +213,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   subtitle: {
-    color: '#A2A8C4',
+    color: '#D4E6FF',
     fontSize: 12,
     paddingHorizontal: 16,
     paddingVertical: 12,
@@ -224,11 +225,11 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderBottomWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.08)',
-    backgroundColor: 'rgba(22, 28, 54, 0.3)',
+    backgroundColor: 'rgba(8, 36, 104, 0.3)',
     paddingHorizontal: 16,
   },
   colHeader: {
-    color: '#8E9AA8',
+    color: '#C4DCFF',
     fontSize: 10,
     fontWeight: '900',
     letterSpacing: 1,
@@ -246,7 +247,7 @@ const styles = StyleSheet.create({
   },
   colPosText: {
     width: 30,
-    color: '#00E5FF',
+    color: '#B9FBFF',
     fontSize: 13,
     fontWeight: '900',
     textAlign: 'center',
@@ -285,7 +286,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   colText: {
-    color: '#A2A8C4',
+    color: '#D4E6FF',
     fontSize: 13,
   },
   textBold: {
@@ -293,7 +294,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   textGold: {
-    color: '#FFD700',
+    color: '#FFD23F',
   },
   emptyContainer: {
     flex: 1,
@@ -306,7 +307,7 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: 'rgba(22, 28, 54, 0.6)',
+    backgroundColor: 'rgba(8, 36, 104, 0.6)',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
@@ -323,7 +324,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   emptySubText: {
-    color: '#A2A8C4',
+    color: '#D4E6FF',
     fontSize: 12,
     textAlign: 'center',
     lineHeight: 18,

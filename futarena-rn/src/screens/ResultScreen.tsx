@@ -1,13 +1,15 @@
-import React from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, ScrollView } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { StyleSheet, Text, View, ScrollView, Animated, Share } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Team } from '../types';
 import { TeamShield } from './SelectionScreen';
-import { SoundManager } from '../sound';
 import { AICommentator } from '../commentary';
+import { RewardSummary } from '../progress';
+import { C, SKY_GRADIENT, TITLE_FONT } from '../theme';
+import { GameButton, TitleText, WhiteCard } from '../components/ui';
 
 interface ResultScreenProps {
-  mode: 'quick' | 'arcade' | 'worldcup';
+  mode: 'quick' | 'arcade';
   team1: Team;
   team2: Team;
   score1: number;
@@ -16,6 +18,7 @@ interface ResultScreenProps {
   hadLateGoal: boolean;
   standings?: any;
   userTeamId?: string;
+  rewards?: RewardSummary | null;
   onNextAction: () => void; // Revanche ou Voltar ao Campeonato
   onBackMenu: () => void;
 }
@@ -30,116 +33,124 @@ export default function ResultScreen({
   hadLateGoal,
   standings,
   userTeamId,
+  rewards,
   onNextAction,
   onBackMenu,
 }: ResultScreenProps) {
   const isDraw = score1 === score2;
   const winner = score1 > score2 ? team1 : team2;
-  const loser = score1 > score2 ? team2 : team1;
 
-  // Calcula moedas recebidas (somente no campeonato)
-  const getCoinsEarned = () => {
-    if (mode !== 'arcade' || !userTeamId) return 0;
-    const userIsHome = team1.id === userTeamId;
-    const userScore = userIsHome ? score1 : score2;
-    const opponentScore = userIsHome ? score2 : score1;
+  // No modo rápido o time do jogador é o primeiro escolhido
+  const userId = userTeamId || team1.id;
+  const userIsHome = team1.id === userId;
+  const userScore = userIsHome ? score1 : score2;
+  const oppScore = userIsHome ? score2 : score1;
+  const outcome = userScore > oppScore ? 'win' : userScore < oppScore ? 'loss' : 'draw';
 
-    let coins = 50; // taxa de participação
-    if (userScore > opponentScore) {
-      coins += 100 + (userScore - opponentScore) * 20; // bônus de vitória + saldo de gols
-    } else if (userScore === opponentScore) {
-      coins += 30; // bônus de empate
-    }
-    coins += userScore * 10; // bônus por gols marcados
-    return coins;
-  };
+  const pop = useRef(new Animated.Value(0.4)).current;
+  const rewardIn = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.spring(pop, { toValue: 1, friction: 4, useNativeDriver: true }).start();
+    Animated.timing(rewardIn, { toValue: 1, duration: 500, delay: 350, useNativeDriver: true }).start();
+  }, []);
 
-  const coinsEarned = getCoinsEarned();
-
-  // Gera comentário contextualmente rico da IA
-  const context = {
+  const matchComment = AICommentator.generateMatchComment(team1, team2, score1, score2, {
     standings,
     userTeamId,
     wasTurnaround,
     hadLateGoal,
+  });
+
+  const headline = outcome === 'win' ? 'VITÓRIA!' : outcome === 'loss' ? 'DERROTA' : 'EMPATE';
+  const headColor = outcome === 'win' ? C.yellow : outcome === 'loss' ? C.coral : C.white;
+
+  const handleShare = () => {
+    Share.share({
+      message: `⚽ ${team1.name} ${score1} x ${score2} ${team2.name} no FutArena 2027! ${
+        outcome === 'win' ? 'Ganhei! 🏆' : outcome === 'draw' ? 'Ficou no empate.' : 'Revanche já!'
+      }`,
+    }).catch(() => {});
   };
-  const matchComment = AICommentator.generateMatchComment(team1, team2, score1, score2, context);
+
+  const totalCoins = rewards ? rewards.coins + rewards.levelUpCoins + rewards.achievementCoins : 0;
 
   return (
-    <LinearGradient
-      colors={['#060814', '#020308']}
-      style={styles.container}
-    >
+    <LinearGradient colors={SKY_GRADIENT} style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <Text style={styles.overTitle}>APITO FINAL ⏱️</Text>
-        <Text style={[styles.title, isDraw ? styles.titleDraw : styles.titleWinner]}>
-          {isDraw ? 'EMPATE!' : 'VENCEDOR DA PARTIDA'}
-        </Text>
+        <Text style={styles.overTitle}>Apito final</Text>
+        <Animated.View style={{ transform: [{ scale: pop }] }}>
+          <TitleText style={[styles.title, { color: headColor }]}>{headline}</TitleText>
+        </Animated.View>
 
-        {/* Visual Display */}
-        <View style={styles.displayContainer}>
-          {isDraw ? (
-            <View style={styles.drawRow}>
+        {/* Placar */}
+        <WhiteCard style={styles.scoreCard}>
+          <View style={styles.scoreRow}>
+            <View style={styles.teamCol}>
               <TeamShield team={team1} size="lg" />
-              <Text style={styles.vsText}>X</Text>
+              <Text style={styles.teamName} numberOfLines={1}>{team1.shortName}</Text>
+            </View>
+            <Text style={styles.scoreText}>
+              {score1}
+              <Text style={styles.scoreX}> x </Text>
+              {score2}
+            </Text>
+            <View style={styles.teamCol}>
               <TeamShield team={team2} size="lg" />
+              <Text style={styles.teamName} numberOfLines={1}>{team2.shortName}</Text>
             </View>
-          ) : (
-            <View style={styles.winnerBox}>
-              <View style={[styles.glowingWrapper, { shadowColor: winner.primaryColor }]}>
-                <TeamShield team={winner} size="xl" />
-              </View>
-              <Text style={styles.winnerNameText}>{winner.name}</Text>
-              <Text style={styles.winnerSubText}>Parabéns pela vitória na FutArena!</Text>
-            </View>
-          )}
-        </View>
-
-        {/* Large Score */}
-        <View style={styles.scoreCard}>
-          <Text style={styles.scoreText}>
-            {score1} <Text style={styles.scoreHyphen}>-</Text> {score2}
-          </Text>
-          <View style={styles.scoreDetailsRow}>
-            <Text style={styles.scoreDetailNameHome} numberOfLines={1}>{team1.name}</Text>
-            <Text style={styles.scoreDetailVs}>x</Text>
-            <Text style={styles.scoreDetailNameAway} numberOfLines={1}>{team2.name}</Text>
           </View>
-        </View>
+          {!isDraw && <Text style={styles.winnerText}>🏅 {winner.name} venceu</Text>}
+        </WhiteCard>
 
-        {/* AI Commentator Baloon */}
+        {/* Recompensas */}
+        {rewards && (
+          <Animated.View style={{ opacity: rewardIn, transform: [{ translateY: rewardIn.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }] }}>
+            <WhiteCard style={styles.rewardCard}>
+              <Text style={styles.rewardTitle}>Recompensas</Text>
+              <View style={styles.rewardRow}>
+                <View style={[styles.rewardChip, { backgroundColor: C.yellow }]}>
+                  <Text style={[styles.rewardChipText, { color: C.yellowText }]}>🪙 +{totalCoins}</Text>
+                </View>
+                {rewards.xp > 0 && (
+                  <View style={[styles.rewardChip, { backgroundColor: C.purple }]}>
+                    <Text style={styles.rewardChipText}>⭐ +{rewards.xp} XP</Text>
+                  </View>
+                )}
+              </View>
+              {rewards.levelUp && (
+                <Text style={styles.rewardLine}>🎉 Subiu para o nível {rewards.levelUp}! (+{rewards.levelUpCoins} moedas)</Text>
+              )}
+              {rewards.missionsCompleted.map(m => (
+                <Text key={m} style={styles.rewardLine}>🎯 Missão pronta: {m} (pegue em Desafios)</Text>
+              ))}
+              {rewards.achievements.map(a => (
+                <Text key={a.id} style={styles.rewardLine}>{a.icon} Conquista: {a.title} (+{a.reward})</Text>
+              ))}
+              {mode === 'arcade' && (
+                <Text style={styles.rewardHint}>Use as moedas no CT do campeonato ou na loja.</Text>
+              )}
+            </WhiteCard>
+          </Animated.View>
+        )}
+
+        {/* Comentário */}
         <View style={styles.commentaryCard}>
-          <Text style={styles.commentaryIcon}>🎙️ ANÁLISE DO NARRADOR IA</Text>
+          <Text style={styles.commentaryIcon}>🎙️ O narrador diz</Text>
           <Text style={styles.commentaryText}>"{matchComment}"</Text>
         </View>
 
-        {/* Coins Rewards (Arcade Only) */}
-        {mode === 'arcade' && coinsEarned > 0 && (
-          <View style={styles.coinsCard}>
-            <Text style={styles.coinsTitle}>RECOMPENSAS DE CAMPANHA 🪙</Text>
-            <Text style={styles.coinsEarnedText}>+{coinsEarned} moedas</Text>
-            <Text style={styles.coinsSubText}>Use suas moedas no CT de Treinamento para elevar o OVR de seus craques!</Text>
+        <View style={styles.actions}>
+          <GameButton
+            label={mode === 'quick' ? 'Revanche' : 'Voltar ao campeonato'}
+            icon={mode === 'quick' ? '⚽' : '🏆'}
+            tone="yellow"
+            size="lg"
+            onPress={onNextAction}
+          />
+          <View style={styles.row2}>
+            <GameButton label="Compartilhar" icon="📤" tone="mint" style={{ flex: 1 }} onPress={handleShare} />
+            <GameButton label="Menu" icon="🏠" tone="white" style={{ flex: 1 }} onPress={onBackMenu} />
           </View>
-        )}
-
-        {/* Actions buttons */}
-        <View style={styles.actionsContainer}>
-          <TouchableOpacity style={styles.primaryButton} onPress={onNextAction} activeOpacity={0.85}>
-            <LinearGradient
-              colors={['#FFD700', '#FFA000']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.primaryButtonGradient}
-            >
-              <Text style={styles.primaryButtonText}>
-                {mode === 'quick' ? '⚽ DISPUTAR REVANCHE' : '🏆 VOLTAR AO CAMPEONATO'}
-              </Text>
-            </LinearGradient>
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.secondaryButton} onPress={onBackMenu} activeOpacity={0.7}>
-            <Text style={styles.secondaryButtonText}>🚪 Voltar ao Menu Principal</Text>
-          </TouchableOpacity>
         </View>
       </ScrollView>
     </LinearGradient>
@@ -147,213 +158,27 @@ export default function ResultScreen({
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: 24,
-    paddingTop: 64,
-    paddingBottom: 40,
-    alignItems: 'center',
-  },
-  overTitle: {
-    color: '#A2A8C4',
-    fontSize: 11,
-    fontWeight: '900',
-    letterSpacing: 2,
-    marginBottom: 6,
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: '900',
-    letterSpacing: 1.5,
-    marginBottom: 24,
-    textAlign: 'center',
-  },
-  titleDraw: {
-    color: '#D2D9E5',
-  },
-  titleWinner: {
-    color: '#FFD700',
-  },
-  displayContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 24,
-  },
-  drawRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 20,
-    backgroundColor: 'rgba(22, 28, 54, 0.45)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.06)',
-    borderRadius: 24,
-    padding: 20,
-  },
-  vsText: {
-    color: '#FFD700',
-    fontSize: 22,
-    fontWeight: '900',
-  },
-  winnerBox: {
-    alignItems: 'center',
-  },
-  glowingWrapper: {
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.4,
-    shadowRadius: 20,
-    elevation: 12,
-    backgroundColor: '#060814',
-    borderRadius: 60,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
-  },
-  winnerNameText: {
-    color: '#FFD700',
-    fontSize: 24,
-    fontWeight: '900',
-    marginTop: 18,
-    textAlign: 'center',
-  },
-  winnerSubText: {
-    color: '#A2A8C4',
-    fontSize: 12,
-    marginTop: 4,
-    fontWeight: '600',
-  },
-  scoreCard: {
-    backgroundColor: 'rgba(22, 28, 54, 0.45)',
-    borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
-    borderRadius: 24,
-    paddingVertical: 20,
-    paddingHorizontal: 32,
-    alignItems: 'center',
-    width: '100%',
-    marginBottom: 16,
-  },
-  scoreText: {
-    color: '#FFFFFF',
-    fontSize: 42,
-    fontWeight: '900',
-    letterSpacing: 2,
-  },
-  scoreHyphen: {
-    color: 'rgba(255, 255, 255, 0.25)',
-  },
-  scoreDetailsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 8,
-    gap: 12,
-    width: '100%',
-  },
-  scoreDetailNameHome: {
-    color: '#D2D9E5',
-    fontSize: 13,
-    fontWeight: '800',
-    textAlign: 'right',
-    flex: 1,
-  },
-  scoreDetailVs: {
-    color: '#A2A8C4',
-    fontSize: 12,
-    fontWeight: '800',
-  },
-  scoreDetailNameAway: {
-    color: '#D2D9E5',
-    fontSize: 13,
-    fontWeight: '800',
-    textAlign: 'left',
-    flex: 1,
-  },
-  commentaryCard: {
-    backgroundColor: 'rgba(22, 28, 54, 0.35)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.06)',
-    borderRadius: 20,
-    padding: 16,
-    width: '100%',
-    marginBottom: 16,
-  },
-  commentaryIcon: {
-    color: '#FFD700',
-    fontSize: 10,
-    fontWeight: '900',
-    letterSpacing: 1.5,
-    marginBottom: 10,
-  },
-  commentaryText: {
-    color: '#D2D9E5',
-    fontSize: 13,
-    lineHeight: 20,
-    fontStyle: 'italic',
-    fontWeight: '600',
-  },
-  coinsCard: {
-    backgroundColor: 'rgba(0, 255, 102, 0.06)',
-    borderWidth: 1,
-    borderColor: 'rgba(0, 255, 102, 0.15)',
-    borderRadius: 20,
-    padding: 16,
-    width: '100%',
-    alignItems: 'center',
-    marginBottom: 24,
-  },
-  coinsTitle: {
-    color: '#00FF66',
-    fontSize: 10,
-    fontWeight: '900',
-    letterSpacing: 1.5,
-  },
-  coinsEarnedText: {
-    color: '#FFD700',
-    fontSize: 24,
-    fontWeight: '900',
-    marginTop: 6,
-  },
-  coinsSubText: {
-    color: '#A2A8C4',
-    fontSize: 10,
-    textAlign: 'center',
-    marginTop: 4,
-    lineHeight: 14,
-    fontWeight: '500',
-  },
-  actionsContainer: {
-    width: '100%',
-    gap: 12,
-  },
-  primaryButton: {
-    borderRadius: 14,
-    overflow: 'hidden',
-  },
-  primaryButtonGradient: {
-    paddingVertical: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  primaryButtonText: {
-    color: '#000000',
-    fontSize: 13,
-    fontWeight: '900',
-    letterSpacing: 1,
-  },
-  secondaryButton: {
-    backgroundColor: 'rgba(255, 255, 255, 0.02)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.06)',
-    borderRadius: 14,
-    paddingVertical: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  secondaryButtonText: {
-    color: '#D2D9E5',
-    fontSize: 13,
-    fontWeight: '800',
-  },
+  container: { flex: 1 },
+  scrollContent: { paddingHorizontal: 20, paddingTop: 60, paddingBottom: 40, gap: 14 },
+  overTitle: { color: C.textSoft, fontSize: 13, fontWeight: '800', textAlign: 'center', letterSpacing: 1 },
+  title: { fontSize: 48, textAlign: 'center' },
+  scoreCard: { paddingVertical: 18 },
+  scoreRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  teamCol: { alignItems: 'center', width: 90, gap: 6 },
+  teamName: { color: C.ink, fontWeight: '900', fontSize: 13 },
+  scoreText: { color: C.ink, fontFamily: TITLE_FONT, fontSize: 46 },
+  scoreX: { color: C.inkSoft, fontSize: 24 },
+  winnerText: { color: C.inkSoft, fontWeight: '800', textAlign: 'center', marginTop: 10, fontSize: 13 },
+  rewardCard: { gap: 8 },
+  rewardTitle: { color: C.ink, fontFamily: TITLE_FONT, fontSize: 18 },
+  rewardRow: { flexDirection: 'row', gap: 8 },
+  rewardChip: { borderRadius: 14, paddingHorizontal: 14, paddingVertical: 8 },
+  rewardChipText: { color: C.white, fontWeight: '900', fontSize: 16 },
+  rewardLine: { color: C.ink, fontWeight: '700', fontSize: 13 },
+  rewardHint: { color: C.inkSoft, fontSize: 11.5 },
+  commentaryCard: { backgroundColor: C.card, borderRadius: 18, padding: 14, borderWidth: 1, borderColor: C.cardLine },
+  commentaryIcon: { color: C.yellow, fontSize: 12, fontWeight: '900', marginBottom: 6 },
+  commentaryText: { color: C.white, fontSize: 13.5, lineHeight: 20, fontStyle: 'italic', fontWeight: '600' },
+  actions: { gap: 10, marginTop: 4 },
+  row2: { flexDirection: 'row', gap: 10 },
 });

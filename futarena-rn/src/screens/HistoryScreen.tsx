@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, FlatList, Alert } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { C, SKY_GRADIENT, TITLE_FONT } from '../theme';
 import { StorageManager } from '../storage';
 import { findTeamById } from '../teams';
 import { TeamShield } from './SelectionScreen';
@@ -45,7 +46,7 @@ export default function HistoryScreen({ onBack }: HistoryScreenProps) {
 
   return (
     <LinearGradient
-      colors={['#060814', '#020308']}
+      colors={SKY_GRADIENT}
       style={styles.container}
     >
       {/* Header */}
@@ -139,7 +140,7 @@ const styles = StyleSheet.create({
   backButton: {
     paddingVertical: 8,
     paddingHorizontal: 12,
-    backgroundColor: 'rgba(22, 28, 54, 0.6)',
+    backgroundColor: 'rgba(8, 36, 104, 0.6)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 10,
@@ -173,7 +174,7 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   matchCard: {
-    backgroundColor: 'rgba(22, 28, 54, 0.45)',
+    backgroundColor: 'rgba(8, 36, 104, 0.45)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.06)',
     borderRadius: 20,
@@ -188,7 +189,7 @@ const styles = StyleSheet.create({
     paddingBottom: 6,
   },
   dateText: {
-    color: '#A2A8C4',
+    color: '#D4E6FF',
     fontSize: 10,
     fontWeight: '600',
   },
@@ -221,7 +222,7 @@ const styles = StyleSheet.create({
     fontWeight: '900',
   },
   textGold: {
-    color: '#FFD700',
+    color: '#FFD23F',
   },
   scoreBadge: {
     backgroundColor: 'rgba(255, 215, 0, 0.1)',
@@ -233,7 +234,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
   },
   scoreText: {
-    color: '#FFD700',
+    color: '#FFD23F',
     fontSize: 13,
     fontWeight: '900',
   },
@@ -248,7 +249,7 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: 'rgba(22, 28, 54, 0.6)',
+    backgroundColor: 'rgba(8, 36, 104, 0.6)',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
@@ -265,7 +266,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   emptySubText: {
-    color: '#A2A8C4',
+    color: '#D4E6FF',
     fontSize: 12,
     textAlign: 'center',
     lineHeight: 18,
