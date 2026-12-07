@@ -808,20 +808,20 @@ export default function MatchScreen({
         <View style={[styles.arenaBorder, { borderColor: pitch.border }]}>
           {/* Campo de Futebol Circular */}
           <View style={[styles.fieldPitch, { backgroundColor: pitch.base }]}>
-            {/* Listras do gramado (fixas) */}
-            {[0, 2, 4, 6, 8].map(i => (
-              <View
-                key={i}
-                style={[styles.pitchStripe, { top: (ARENA_SIZE / 10) * i, backgroundColor: pitch.stripe }]}
-              />
-            ))}
-            {/* Linhas demarcatórias rotativas */}
+            {/* Gramado + linhas + gol giram juntos, como uma peça só */}
             <Animated.View
               style={[
                 styles.fieldLinesContainer,
                 { transform: [{ rotate: fieldRotInterpolated }] },
               ]}
             >
+              {/* Listras do gramado, paralelas à linha central */}
+              {[0, 2, 4, 6, 8].map(i => (
+                <View
+                  key={i}
+                  style={[styles.pitchStripe, { top: (ARENA_SIZE / 9) * i, backgroundColor: pitch.stripe }]}
+                />
+              ))}
               {/* Linha Central */}
               <View style={[styles.centerLine, { backgroundColor: pitch.lines }]} />
               {/* Círculo Central */}
@@ -1207,7 +1207,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     right: 0,
-    height: ARENA_SIZE / 10,
+    height: ARENA_SIZE / 9,
   },
   fieldLinesContainer: {
     width: ARENA_SIZE,
