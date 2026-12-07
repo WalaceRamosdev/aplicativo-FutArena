@@ -67,6 +67,8 @@ export interface Profile {
   missions: { date: string; list: MissionState[] };
   achievements: Record<string, string>; // id -> data
   totals: { matches: number; wins: number; goals: number; winStreak: number };
+  favoriteTeam: string | null; // time do coração (veste o app)
+  favoriteAsked: boolean; // já perguntamos na primeira abertura
 }
 
 export interface MatchRewardInput {
@@ -142,6 +144,8 @@ function defaultProfile(): Profile {
     missions: { date: dayKey(), list: pickMissions(dayKey()) },
     achievements: {},
     totals: { matches: 0, wins: 0, goals: 0, winStreak: 0 },
+    favoriteTeam: null,
+    favoriteAsked: false,
   };
 }
 
@@ -276,6 +280,21 @@ export const ProgressManager = {
     p.xp += 25;
     await persist();
     return def.reward;
+  },
+
+  // ----- Time do coração -----
+  async setFavorite(teamId: string | null) {
+    const p = await load();
+    p.favoriteTeam = teamId;
+    p.favoriteAsked = true;
+    await persist();
+  },
+
+  async markFavoriteAsked() {
+    const p = await load();
+    if (p.favoriteAsked) return;
+    p.favoriteAsked = true;
+    await persist();
   },
 
   // ----- Loja -----

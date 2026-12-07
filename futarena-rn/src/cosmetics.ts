@@ -79,8 +79,8 @@ export const COSMETICS: CosmeticItem[] = [
   {
     id: 'cel_confete', type: 'celebration', name: 'Confete', price: 0,
     description: 'Chuva de papel colorido.',
-    preview: ['#FFD23F', '#FF5A5F', '#2ED3B7'],
-    celebration: { title: 'GOOOOL!', particles: ['#FFD23F', '#FF5A5F', '#2ED3B7', '#7B5CFF', '#FFFFFF'], background: 'rgba(21, 89, 201, 0.94)' },
+    preview: ['#FFD23F', '#FFFFFF', '#E5383B'],
+    celebration: { title: 'GOOOOL!', particles: ['#FFD23F', '#FFFFFF', '#E5383B', '#2E9E4A'], background: 'rgba(11, 31, 58, 0.95)' },
   },
   {
     id: 'cel_verde_amarelo', type: 'celebration', name: 'Verde e amarelo', price: 300,
@@ -110,9 +110,9 @@ export const COSMETICS: CosmeticItem[] = [
   // ===== Placares =====
   {
     id: 'sb_padrao', type: 'scoreboard', name: 'Placar TV', price: 0,
-    description: 'Coral contra roxo.',
-    preview: ['#FF5A5F', '#7B5CFF'],
-    scoreboard: { left: ['#FF6B6F', '#E04449'], right: ['#8B70FF', '#6347E8'], center: '#0E2A5C' },
+    description: 'Azul-marinho e vermelho de transmissão.',
+    preview: ['#16335C', '#C1272D'],
+    scoreboard: { left: ['#1F4373', '#0B1F3A'], right: ['#D3343A', '#8E1B20'], center: '#0B1F3A' },
   },
   {
     id: 'sb_retro', type: 'scoreboard', name: 'Placar retrô', price: 350,

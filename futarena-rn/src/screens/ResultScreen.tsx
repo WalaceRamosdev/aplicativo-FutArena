@@ -5,7 +5,7 @@ import { Team } from '../types';
 import { TeamShield } from './SelectionScreen';
 import { AICommentator } from '../commentary';
 import { RewardSummary } from '../progress';
-import { C, SKY_GRADIENT, TITLE_FONT } from '../theme';
+import { C, SKY_GRADIENT, TITLE_FONT, LABEL_FONT } from '../theme';
 import { GameButton, TitleText, WhiteCard } from '../components/ui';
 
 interface ResultScreenProps {
@@ -77,7 +77,7 @@ export default function ResultScreen({
   return (
     <LinearGradient colors={SKY_GRADIENT} style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <Text style={styles.overTitle}>Apito final</Text>
+        <Text style={styles.overTitle}>FIM DE JOGO</Text>
         <Animated.View style={{ transform: [{ scale: pop }] }}>
           <TitleText style={[styles.title, { color: headColor }]}>{headline}</TitleText>
         </Animated.View>
@@ -99,29 +99,29 @@ export default function ResultScreen({
               <Text style={styles.teamName} numberOfLines={1}>{team2.shortName}</Text>
             </View>
           </View>
-          {!isDraw && <Text style={styles.winnerText}>🏅 {winner.name} venceu</Text>}
+          {!isDraw && <Text style={styles.winnerText}>{winner.name} venceu</Text>}
         </WhiteCard>
 
         {/* Recompensas */}
         {rewards && (
           <Animated.View style={{ opacity: rewardIn, transform: [{ translateY: rewardIn.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }] }}>
             <WhiteCard style={styles.rewardCard}>
-              <Text style={styles.rewardTitle}>Recompensas</Text>
+              <Text style={styles.rewardTitle}>RECOMPENSAS</Text>
               <View style={styles.rewardRow}>
                 <View style={[styles.rewardChip, { backgroundColor: C.yellow }]}>
                   <Text style={[styles.rewardChipText, { color: C.yellowText }]}>🪙 +{totalCoins}</Text>
                 </View>
                 {rewards.xp > 0 && (
-                  <View style={[styles.rewardChip, { backgroundColor: C.purple }]}>
+                  <View style={[styles.rewardChip, { backgroundColor: C.navy }]}>
                     <Text style={styles.rewardChipText}>⭐ +{rewards.xp} XP</Text>
                   </View>
                 )}
               </View>
               {rewards.levelUp && (
-                <Text style={styles.rewardLine}>🎉 Subiu para o nível {rewards.levelUp}! (+{rewards.levelUpCoins} moedas)</Text>
+                <Text style={styles.rewardLine}>Subiu para o nível {rewards.levelUp}! (+{rewards.levelUpCoins} moedas)</Text>
               )}
               {rewards.missionsCompleted.map(m => (
-                <Text key={m} style={styles.rewardLine}>🎯 Missão pronta: {m} (pegue em Desafios)</Text>
+                <Text key={m} style={styles.rewardLine}>Missão pronta: {m} (pegue em Desafios)</Text>
               ))}
               {rewards.achievements.map(a => (
                 <Text key={a.id} style={styles.rewardLine}>{a.icon} Conquista: {a.title} (+{a.reward})</Text>
@@ -135,21 +135,20 @@ export default function ResultScreen({
 
         {/* Comentário */}
         <View style={styles.commentaryCard}>
-          <Text style={styles.commentaryIcon}>🎙️ O narrador diz</Text>
+          <Text style={styles.commentaryIcon}>NARRAÇÃO</Text>
           <Text style={styles.commentaryText}>"{matchComment}"</Text>
         </View>
 
         <View style={styles.actions}>
           <GameButton
             label={mode === 'quick' ? 'Revanche' : 'Voltar ao campeonato'}
-            icon={mode === 'quick' ? '⚽' : '🏆'}
-            tone="yellow"
+                        tone="yellow"
             size="lg"
             onPress={onNextAction}
           />
           <View style={styles.row2}>
-            <GameButton label="Compartilhar" icon="📤" tone="mint" style={{ flex: 1 }} onPress={handleShare} />
-            <GameButton label="Menu" icon="🏠" tone="white" style={{ flex: 1 }} onPress={onBackMenu} />
+            <GameButton label="Compartilhar" tone="navy" style={{ flex: 1 }} onPress={handleShare} />
+            <GameButton label="Menu" tone="white" style={{ flex: 1 }} onPress={onBackMenu} />
           </View>
         </View>
       </ScrollView>
@@ -160,8 +159,8 @@ export default function ResultScreen({
 const styles = StyleSheet.create({
   container: { flex: 1 },
   scrollContent: { paddingHorizontal: 20, paddingTop: 60, paddingBottom: 40, gap: 14 },
-  overTitle: { color: C.textSoft, fontSize: 13, fontWeight: '800', textAlign: 'center', letterSpacing: 1 },
-  title: { fontSize: 48, textAlign: 'center' },
+  overTitle: { color: C.textSoft, fontFamily: LABEL_FONT, fontSize: 15, textAlign: 'center', letterSpacing: 4 },
+  title: { fontSize: 64, textAlign: 'center', letterSpacing: 2 },
   scoreCard: { paddingVertical: 18 },
   scoreRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   teamCol: { alignItems: 'center', width: 90, gap: 6 },
@@ -170,14 +169,14 @@ const styles = StyleSheet.create({
   scoreX: { color: C.inkSoft, fontSize: 24 },
   winnerText: { color: C.inkSoft, fontWeight: '800', textAlign: 'center', marginTop: 10, fontSize: 13 },
   rewardCard: { gap: 8 },
-  rewardTitle: { color: C.ink, fontFamily: TITLE_FONT, fontSize: 18 },
+  rewardTitle: { color: C.ink, fontFamily: TITLE_FONT, fontSize: 22 },
   rewardRow: { flexDirection: 'row', gap: 8 },
-  rewardChip: { borderRadius: 14, paddingHorizontal: 14, paddingVertical: 8 },
-  rewardChipText: { color: C.white, fontWeight: '900', fontSize: 16 },
+  rewardChip: { borderRadius: 4, paddingHorizontal: 14, paddingVertical: 8 },
+  rewardChipText: { color: C.white, fontFamily: TITLE_FONT, fontSize: 20 },
   rewardLine: { color: C.ink, fontWeight: '700', fontSize: 13 },
   rewardHint: { color: C.inkSoft, fontSize: 11.5 },
-  commentaryCard: { backgroundColor: C.card, borderRadius: 18, padding: 14, borderWidth: 1, borderColor: C.cardLine },
-  commentaryIcon: { color: C.yellow, fontSize: 12, fontWeight: '900', marginBottom: 6 },
+  commentaryCard: { backgroundColor: C.card, borderRadius: 4, padding: 14, borderWidth: 1, borderColor: C.cardLine },
+  commentaryIcon: { color: C.yellow, fontFamily: TITLE_FONT, fontSize: 15, letterSpacing: 1, marginBottom: 6 },
   commentaryText: { color: C.white, fontSize: 13.5, lineHeight: 20, fontStyle: 'italic', fontWeight: '600' },
   actions: { gap: 10, marginTop: 4 },
   row2: { flexDirection: 'row', gap: 10 },

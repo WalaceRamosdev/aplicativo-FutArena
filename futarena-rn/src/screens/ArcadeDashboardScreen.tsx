@@ -91,10 +91,10 @@ export default function ArcadeDashboardScreen({
   const { difficultyText, difficultyColor } = useMemo(() => {
     const opponentOverall = opponent ? opponent.overall : 75;
     const ovrDiff = currentOvr - opponentOverall;
-    if (ovrDiff > 5) return { difficultyText: 'FAVORITO 👍', difficultyColor: '#7DFFA0' };
+    if (ovrDiff > 5) return { difficultyText: 'FAVORITO 👍', difficultyColor: '#FFD23F' };
     if (ovrDiff < -5) return { difficultyText: 'DESAFIO MÁXIMO 🔥', difficultyColor: '#FF007F' };
     if (ovrDiff < 0) return { difficultyText: 'JOGO DIFÍCIL ⚠️', difficultyColor: '#FF8A00' };
-    if (ovrDiff > 0) return { difficultyText: 'LIGEIRO FAVORITISMO 📈', difficultyColor: '#B9FBFF' };
+    if (ovrDiff > 0) return { difficultyText: 'LIGEIRO FAVORITISMO 📈', difficultyColor: '#FFFFFF' };
     return { difficultyText: 'EQUILIBRADO ⚖️', difficultyColor: '#FFD23F' };
   }, [currentOvr, opponent]);
 
@@ -113,11 +113,11 @@ export default function ArcadeDashboardScreen({
       colors={SKY_GRADIENT}
       style={styles.container}
     >
-      <StatusBar barStyle="light-content" backgroundColor="#1559C9" />
+      <StatusBar barStyle="light-content" backgroundColor="#0B1F3A" />
 
       {/* Dynamic Header Banner reflecting team secondary color */}
       <LinearGradient
-        colors={[userTeam.primaryColor + '20', 'rgba(8, 36, 104, 0.6)']}
+        colors={[userTeam.primaryColor + '20', 'rgba(5, 35, 15, 0.6)']}
         start={{ x: 0, y: 0 }}
         end={{ x: 0, y: 1 }}
         style={styles.headerBanner}
@@ -308,7 +308,7 @@ export default function ArcadeDashboardScreen({
           {/* Zone Legend Row de Alto Impacto Competitivo */}
           <View style={styles.legendRow}>
             <View style={styles.legendItem}>
-              <View style={[styles.legendIndicatorDot, { backgroundColor: '#7DFFA0' }]} />
+              <View style={[styles.legendIndicatorDot, { backgroundColor: '#FFD23F' }]} />
               <Text style={styles.legendText}>G4 (Champions Cup)</Text>
             </View>
             <View style={styles.legendItem}>
@@ -398,7 +398,7 @@ const styles = StyleSheet.create({
   backButton: {
     paddingVertical: 6,
     paddingHorizontal: 12,
-    backgroundColor: 'rgba(8, 36, 104, 0.6)',
+    backgroundColor: 'rgba(5, 35, 15, 0.6)',
     borderRadius: 10,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.08)',
@@ -420,10 +420,10 @@ const styles = StyleSheet.create({
   coinBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(8, 36, 104, 0.6)',
+    backgroundColor: 'rgba(5, 35, 15, 0.6)',
     paddingVertical: 6,
     paddingHorizontal: 12,
-    borderRadius: 14,
+    borderRadius: 6,
     borderWidth: 1.5,
     borderColor: '#FFD23F',
   },
@@ -473,24 +473,24 @@ const styles = StyleSheet.create({
     fontWeight: '900',
   },
   positionText: {
-    color: '#D4E6FF',
+    color: '#DDF3E2',
     fontSize: 12,
     fontWeight: '600',
   },
   positionBold: {
-    color: '#B9FBFF',
+    color: '#FFFFFF',
     fontWeight: '800',
   },
   upgradePanel: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: 'rgba(8, 36, 104, 0.45)',
+    backgroundColor: 'rgba(5, 35, 15, 0.45)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.06)',
     marginHorizontal: 16,
     marginVertical: 14,
-    borderRadius: 20,
+    borderRadius: 6,
     padding: 14,
   },
   upgradeDetails: {
@@ -498,19 +498,19 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   upgradeTitle: {
-    color: '#B9FBFF',
+    color: '#FFFFFF',
     fontSize: 12,
     fontWeight: '900',
     letterSpacing: 1,
   },
   upgradeSubtitle: {
-    color: '#D4E6FF',
+    color: '#DDF3E2',
     fontSize: 10,
     marginTop: 4,
     lineHeight: 14,
   },
   upgradeBtn: {
-    borderRadius: 12,
+    borderRadius: 6,
     overflow: 'hidden',
     minWidth: 95,
   },
@@ -569,7 +569,7 @@ const styles = StyleSheet.create({
     borderColor: '#FFD23F',
   },
   tabText: {
-    color: '#C4DCFF',
+    color: '#CBE8D2',
     fontSize: 12,
     fontWeight: '900',
     letterSpacing: 1,
@@ -581,10 +581,10 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   matchupCard: {
-    backgroundColor: 'rgba(8, 36, 104, 0.45)',
+    backgroundColor: 'rgba(5, 35, 15, 0.45)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.06)',
-    borderRadius: 24,
+    borderRadius: 6,
     padding: 18,
     alignItems: 'center',
     marginBottom: 24,
@@ -654,7 +654,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   playButton: {
-    borderRadius: 14,
+    borderRadius: 6,
     overflow: 'hidden',
   },
   playButtonGradient: {
@@ -672,7 +672,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.02)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.06)',
-    borderRadius: 14,
+    borderRadius: 6,
     paddingVertical: 14,
     alignItems: 'center',
     justifyContent: 'center',
@@ -691,10 +691,10 @@ const styles = StyleSheet.create({
     marginLeft: 4,
   },
   otherMatchesContainer: {
-    backgroundColor: 'rgba(8, 36, 104, 0.35)',
+    backgroundColor: 'rgba(5, 35, 15, 0.35)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 20,
+    borderRadius: 6,
     padding: 14,
     gap: 12,
     marginBottom: 20,
@@ -755,7 +755,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255, 255, 255, 0.08)',
   },
   colHeader: {
-    color: '#C4DCFF',
+    color: '#CBE8D2',
     fontSize: 10,
     fontWeight: '900',
     letterSpacing: 1,
@@ -778,7 +778,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   indicatorG4: {
-    backgroundColor: '#7DFFA0',
+    backgroundColor: '#FFD23F',
   },
   indicatorZ4: {
     backgroundColor: '#FF3B30',
@@ -820,7 +820,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   colText: {
-    color: '#D4E6FF',
+    color: '#DDF3E2',
     fontSize: 12,
   },
   textBold: {
@@ -831,7 +831,7 @@ const styles = StyleSheet.create({
     color: '#FFD23F',
   },
   textG4: {
-    color: '#7DFFA0',
+    color: '#FFD23F',
     fontWeight: 'bold',
   },
   textZ4: {
@@ -839,7 +839,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   textPositiveSG: {
-    color: '#7DFFA0',
+    color: '#FFD23F',
   },
   textNegativeSG: {
     color: '#FF3B30',
@@ -859,7 +859,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(0, 229, 255, 0.2)',
   },
   upgradeLevelText: {
-    color: '#B9FBFF',
+    color: '#FFFFFF',
     fontSize: 8,
     fontWeight: '900',
     letterSpacing: 0.5,
@@ -885,7 +885,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: 'rgba(255, 255, 255, 0.01)',
     marginBottom: 20,
     position: 'relative',
@@ -893,7 +893,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   difficultyLabel: {
-    color: '#C4DCFF',
+    color: '#CBE8D2',
     fontSize: 9.5,
     fontWeight: '900',
     letterSpacing: 1,
@@ -923,7 +923,7 @@ const styles = StyleSheet.create({
     borderRadius: 3,
   },
   legendText: {
-    color: '#C4DCFF',
+    color: '#CBE8D2',
     fontSize: 9,
     fontWeight: '800',
     letterSpacing: 0.5,

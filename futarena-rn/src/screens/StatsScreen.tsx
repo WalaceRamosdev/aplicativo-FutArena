@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   backButton: {
     paddingVertical: 8,
     paddingHorizontal: 12,
-    backgroundColor: 'rgba(8, 36, 104, 0.6)',
+    backgroundColor: 'rgba(5, 35, 15, 0.6)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 10,
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   subtitle: {
-    color: '#D4E6FF',
+    color: '#DDF3E2',
     fontSize: 12,
     paddingHorizontal: 16,
     paddingVertical: 12,
@@ -225,11 +225,11 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderBottomWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.08)',
-    backgroundColor: 'rgba(8, 36, 104, 0.3)',
+    backgroundColor: 'rgba(5, 35, 15, 0.3)',
     paddingHorizontal: 16,
   },
   colHeader: {
-    color: '#C4DCFF',
+    color: '#CBE8D2',
     fontSize: 10,
     fontWeight: '900',
     letterSpacing: 1,
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
   },
   colPosText: {
     width: 30,
-    color: '#B9FBFF',
+    color: '#FFFFFF',
     fontSize: 13,
     fontWeight: '900',
     textAlign: 'center',
@@ -286,7 +286,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   colText: {
-    color: '#D4E6FF',
+    color: '#DDF3E2',
     fontSize: 13,
   },
   textBold: {
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: 'rgba(8, 36, 104, 0.6)',
+    backgroundColor: 'rgba(5, 35, 15, 0.6)',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   emptySubText: {
-    color: '#D4E6FF',
+    color: '#DDF3E2',
     fontSize: 12,
     textAlign: 'center',
     lineHeight: 18,

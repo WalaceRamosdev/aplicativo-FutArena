@@ -10,10 +10,16 @@ import StatsScreen from './src/screens/StatsScreen';
 import HistoryScreen from './src/screens/HistoryScreen';
 import ShopScreen from './src/screens/ShopScreen';
 import ChallengesScreen from './src/screens/ChallengesScreen';
-import { useFonts, LilitaOne_400Regular } from '@expo-google-fonts/lilita-one';
-import { LinearGradient } from 'expo-linear-gradient';
+import {
+  useFonts,
+  BarlowCondensed_700Bold,
+  BarlowCondensed_800ExtraBold_Italic,
+} from '@expo-google-fonts/barlow-condensed';
+import { PitchBackground, TeamAccentContext } from './src/components/ui';
+import FavoriteTeamScreen from './src/screens/FavoriteTeamScreen';
+import { getFavoriteTeam, getTeamAccent } from './src/teamTheme';
 import { ProgressManager, useProfile, RewardSummary } from './src/progress';
-import { SKY_GRADIENT, C } from './src/theme';
+import { C } from './src/theme';
 import { Team, Standings, RoundMatch } from './src/types';
 import {
   generateLeagueSchedule,
@@ -35,12 +41,15 @@ type Screen =
   | 'history'
   | 'stats'
   | 'shop'
-  | 'challenges';
+  | 'challenges'
+  | 'favorite';
 
 export default function App() {
-  const [fontsLoaded, fontError] = useFonts({ LilitaOne_400Regular });
+  const [fontsLoaded, fontError] = useFonts({ BarlowCondensed_700Bold, BarlowCondensed_800ExtraBold_Italic });
   const profile = useProfile();
   const [rewards, setRewards] = useState<RewardSummary | null>(null);
+  const favoriteTeam = getFavoriteTeam(profile?.favoriteTeam);
+  const teamAccent = getTeamAccent(favoriteTeam);
   const [currentScreen, setCurrentScreen] = useState<Screen>('menu');
   const [gameMode, setGameMode] = useState<'quick' | 'arcade'>('quick');
 
@@ -557,12 +566,14 @@ export default function App() {
 
   // Espera a fonte dos títulos (ou o erro dela) para não piscar a tela
   if (!fontsLoaded && !fontError) {
-    return <LinearGradient colors={SKY_GRADIENT} style={{ flex: 1 }} />;
+    return <View style={styles.appContainer}><PitchBackground /></View>;
   }
 
   // 8. Renderizador de Telas Rígido
   return (
+    <TeamAccentContext.Provider value={teamAccent}>
     <View style={styles.appContainer}>
+      <PitchBackground team={favoriteTeam} />
       {currentScreen === 'menu' && (
         <MenuScreen
           onStartGameMode={handleStartGameMode}
@@ -571,6 +582,7 @@ export default function App() {
           onViewHistory={() => setCurrentScreen('history')}
           onOpenShop={() => setCurrentScreen('shop')}
           onOpenChallenges={() => setCurrentScreen('challenges')}
+          onOpenFavorite={() => setCurrentScreen('favorite')}
           hasSavedProgress={hasSavedProgress}
           savedProgressInfo={savedProgressInfo}
           onDeleteSavedProgress={async () => {
@@ -651,13 +663,16 @@ export default function App() {
       {currentScreen === 'shop' && <ShopScreen onBack={handleBackToMenu} />}
 
       {currentScreen === 'challenges' && <ChallengesScreen onBack={handleBackToMenu} />}
+
+      {currentScreen === 'favorite' && <FavoriteTeamScreen onBack={handleBackToMenu} />}
     </View>
+    </TeamAccentContext.Provider>
   );
 }
 
 const styles = StyleSheet.create({
   appContainer: {
     flex: 1,
-    backgroundColor: C.sky,
+    backgroundColor: C.grass,
   },
 });

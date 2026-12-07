@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   backButton: {
     paddingVertical: 8,
     paddingHorizontal: 12,
-    backgroundColor: 'rgba(8, 36, 104, 0.6)',
+    backgroundColor: 'rgba(5, 35, 15, 0.6)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.08)',
     borderRadius: 10,
@@ -174,10 +174,10 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   matchCard: {
-    backgroundColor: 'rgba(8, 36, 104, 0.45)',
+    backgroundColor: 'rgba(5, 35, 15, 0.45)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.06)',
-    borderRadius: 20,
+    borderRadius: 6,
     paddingVertical: 14,
     paddingHorizontal: 16,
     marginBottom: 12,
@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
     paddingBottom: 6,
   },
   dateText: {
-    color: '#D4E6FF',
+    color: '#DDF3E2',
     fontSize: 10,
     fontWeight: '600',
   },
@@ -249,7 +249,7 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: 'rgba(8, 36, 104, 0.6)',
+    backgroundColor: 'rgba(5, 35, 15, 0.6)',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
@@ -266,7 +266,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   emptySubText: {
-    color: '#D4E6FF',
+    color: '#DDF3E2',
     fontSize: 12,
     textAlign: 'center',
     lineHeight: 18,

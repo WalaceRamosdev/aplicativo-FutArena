@@ -83,7 +83,7 @@ export default function ShopScreen({ onBack }: { onBack: () => void }) {
             style={[styles.tab, tab === t && styles.tabActive]}
             activeOpacity={0.85}
           >
-            <Text style={[styles.tabText, tab === t && styles.tabTextActive]}>{COSMETIC_TYPE_LABEL[t]}</Text>
+            <Text style={[styles.tabText, tab === t && styles.tabTextActive]}>{COSMETIC_TYPE_LABEL[t].toUpperCase()}</Text>
           </TouchableOpacity>
         ))}
       </View>
@@ -109,7 +109,7 @@ export default function ShopScreen({ onBack }: { onBack: () => void }) {
 
               {equipped ? (
                 <View style={styles.equippedTag}>
-                  <Text style={styles.equippedText}>✓ Equipado</Text>
+                  <Text style={styles.equippedText}>✓ EQUIPADO</Text>
                 </View>
               ) : owned ? (
                 <GameButton label="Equipar" tone="mint" size="sm" onPress={() => ProgressManager.equip(item.id)} />
@@ -145,18 +145,18 @@ const styles = StyleSheet.create({
     marginHorizontal: 18,
     marginTop: 8,
     backgroundColor: C.cardStrong,
-    borderRadius: 16,
+    borderRadius: 4,
     padding: 4,
   },
-  tab: { flex: 1, paddingVertical: 10, borderRadius: 12, alignItems: 'center' },
+  tab: { flex: 1, paddingVertical: 10, borderRadius: 4, alignItems: 'center' },
   tabActive: { backgroundColor: C.white },
-  tabText: { color: C.textSoft, fontWeight: '800', fontSize: 13 },
+  tabText: { color: C.textSoft, fontFamily: TITLE_FONT, fontSize: 16, letterSpacing: 0.5 },
   tabTextActive: { color: C.ink },
   toast: {
     marginHorizontal: 18,
     marginTop: 10,
     backgroundColor: C.ink,
-    borderRadius: 12,
+    borderRadius: 4,
     padding: 10,
   },
   toastText: { color: C.white, fontWeight: '700', fontSize: 12.5, textAlign: 'center' },
@@ -168,22 +168,22 @@ const styles = StyleSheet.create({
     rowGap: 14,
   },
   itemCard: { width: '48%', alignItems: 'stretch', gap: 6 },
-  itemCardEquipped: { borderWidth: 3, borderColor: C.grass, borderBottomColor: C.grassDark },
-  itemName: { color: C.ink, fontFamily: TITLE_FONT, fontSize: 15, marginTop: 4 },
+  itemCardEquipped: { borderLeftColor: C.yellow, backgroundColor: '#FFFBEA' },
+  itemName: { color: C.ink, fontFamily: TITLE_FONT, fontSize: 18, marginTop: 4 },
   itemDesc: { color: C.inkSoft, fontSize: 11, minHeight: 28 },
-  equippedTag: { backgroundColor: '#DDF5E2', borderRadius: 12, paddingVertical: 10, alignItems: 'center', marginTop: 5 },
-  equippedText: { color: C.grassDark, fontWeight: '900', fontSize: 13 },
-  lockTag: { backgroundColor: '#EEF2F8', borderRadius: 12, paddingVertical: 10, paddingHorizontal: 6, alignItems: 'center', marginTop: 5 },
+  equippedTag: { backgroundColor: '#DDF5E2', borderRadius: 4, paddingVertical: 10, alignItems: 'center', marginTop: 5 },
+  equippedText: { color: C.grassDark, fontFamily: TITLE_FONT, fontSize: 16 },
+  lockTag: { backgroundColor: '#EEF2F8', borderRadius: 4, paddingVertical: 10, paddingHorizontal: 6, alignItems: 'center', marginTop: 5 },
   lockText: { color: C.inkSoft, fontWeight: '800', fontSize: 11, textAlign: 'center' },
   footNote: { width: '100%', color: C.textSoft, fontSize: 11, textAlign: 'center', marginTop: 4, marginBottom: 24 },
-  pitchPreview: { height: 64, borderRadius: 12, borderWidth: 3, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  pitchPreview: { height: 64, borderRadius: 4, borderWidth: 3, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   pitchStripe: { position: 'absolute', left: 0, right: 0, height: 12 },
   pitchLine: { position: 'absolute', left: '50%', width: 2, top: 0, bottom: 0 },
-  pitchCircle: { width: 26, height: 26, borderRadius: 13, borderWidth: 2 },
-  celPreview: { height: 64, borderRadius: 12, overflow: 'hidden', justifyContent: 'flex-end', padding: 6 },
+  pitchCircle: { width: 26, height: 26, borderRadius: 4, borderWidth: 2 },
+  celPreview: { height: 64, borderRadius: 4, overflow: 'hidden', justifyContent: 'flex-end', padding: 6 },
   confetti: { position: 'absolute', width: 9, height: 14, borderRadius: 2 },
-  celTitle: { color: C.white, fontFamily: TITLE_FONT, fontSize: 14, textAlign: 'right' },
-  sbPreview: { height: 64, borderRadius: 12, backgroundColor: '#EEF2F8', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, padding: 8 },
+  celTitle: { color: C.white, fontFamily: TITLE_FONT, fontSize: 16, textAlign: 'right' },
+  sbPreview: { height: 64, borderRadius: 4, backgroundColor: '#EEF2F8', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, padding: 8 },
   sbSide: { flex: 1, height: 26, borderRadius: 6, transform: [{ skewX: '-15deg' }] },
   sbCenter: { paddingHorizontal: 8, height: 32, borderRadius: 8, justifyContent: 'center' },
   sbScore: { color: C.white, fontFamily: TITLE_FONT, fontSize: 15 },

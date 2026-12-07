@@ -241,7 +241,7 @@ export default function SelectionScreen({ mode, onBack, onSelectTeams }: Selecti
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#0E2A5C" />
+      <StatusBar barStyle="light-content" backgroundColor="#0B1F3A" />
 
       {/* Stadium Perspective Background */}
       <View style={styles.stadiumBg}>
@@ -373,7 +373,7 @@ export default function SelectionScreen({ mode, onBack, onSelectTeams }: Selecti
             activeOpacity={0.85}
           >
             <LinearGradient
-              colors={isStartDisabled ? ['rgba(8, 36, 104, 0.4)', 'rgba(12, 16, 32, 0.4)'] : ['#FFD23F', '#FFB800']}
+              colors={isStartDisabled ? ['rgba(5, 35, 15, 0.4)', 'rgba(12, 16, 32, 0.4)'] : ['#FFD23F', '#FFB800']}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.startGameGradient}
@@ -392,7 +392,7 @@ export default function SelectionScreen({ mode, onBack, onSelectTeams }: Selecti
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0E2A5C',
+    backgroundColor: '#0B1F3A',
   },
   stadiumBg: {
     ...StyleSheet.absoluteFillObject,
@@ -433,7 +433,7 @@ const styles = StyleSheet.create({
     height: 320,
     borderRadius: 160,
     borderWidth: 2.2,
-    borderColor: '#7DFFA0',
+    borderColor: '#FFD23F',
   },
   perspectiveLineLeft: {
     position: 'absolute',
@@ -441,7 +441,7 @@ const styles = StyleSheet.create({
     left: '10%',
     width: 2.2,
     height: '100%',
-    backgroundColor: '#7DFFA0',
+    backgroundColor: '#FFD23F',
     transform: [{ rotate: '42deg' }],
   },
   perspectiveLineRight: {
@@ -450,7 +450,7 @@ const styles = StyleSheet.create({
     right: '10%',
     width: 2.2,
     height: '100%',
-    backgroundColor: '#7DFFA0',
+    backgroundColor: '#FFD23F',
     transform: [{ rotate: '-42deg' }],
   },
   header: {
@@ -463,10 +463,10 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   backButton: {
-    backgroundColor: 'rgba(8, 36, 104, 0.65)',
+    backgroundColor: 'rgba(5, 35, 15, 0.65)',
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.08)',
-    borderRadius: 12,
+    borderRadius: 6,
     paddingVertical: 8,
     paddingHorizontal: 14,
   },
@@ -525,10 +525,10 @@ const styles = StyleSheet.create({
   },
   consoleCard: {
     width: '46%',
-    backgroundColor: 'rgba(8, 30, 80, 0.72)',
+    backgroundColor: 'rgba(4, 22, 10, 0.72)',
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.06)',
-    borderRadius: 24,
+    borderRadius: 6,
     padding: 12,
     alignItems: 'center',
     shadowColor: '#000',
@@ -539,11 +539,11 @@ const styles = StyleSheet.create({
   consoleCardEmpty: {
     width: '46%',
     height: '75%',
-    backgroundColor: 'rgba(8, 30, 80, 0.45)',
+    backgroundColor: 'rgba(4, 22, 10, 0.45)',
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.04)',
     borderStyle: 'dashed',
-    borderRadius: 24,
+    borderRadius: 6,
     padding: 12,
     alignItems: 'center',
     justifyContent: 'center',
@@ -574,7 +574,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 215, 0, 0.04)',
     borderWidth: 1.5,
     borderColor: 'rgba(255, 215, 0, 0.15)',
-    borderRadius: 24,
+    borderRadius: 6,
     padding: 12,
     alignItems: 'center',
     justifyContent: 'center',
@@ -591,7 +591,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   glorySubtitle: {
-    color: '#C4DCFF',
+    color: '#CBE8D2',
     fontSize: 9.5,
     marginTop: 6,
     textAlign: 'center',
@@ -601,11 +601,11 @@ const styles = StyleSheet.create({
     width: 108,
     height: 108,
     backgroundColor: 'rgba(11, 16, 32, 0.65)',
-    borderRadius: 22,
+    borderRadius: 6,
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#B9FBFF',
+    shadowColor: '#FFFFFF',
     shadowOpacity: 0.25,
     shadowRadius: 14,
     elevation: 8,
@@ -662,7 +662,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   gridHeader: {
-    color: '#C4DCFF',
+    color: '#CBE8D2',
     fontSize: 8.5,
     fontWeight: '900',
     marginBottom: 3,
@@ -693,7 +693,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   chemistryLabel: {
-    color: '#C4DCFF',
+    color: '#CBE8D2',
     fontSize: 8,
     fontWeight: '900',
   },
@@ -722,7 +722,7 @@ const styles = StyleSheet.create({
     paddingTop: 8,
   },
   roleLabelText: {
-    color: '#C4DCFF',
+    color: '#CBE8D2',
     fontSize: 8.5,
     fontWeight: '900',
     letterSpacing: 1.2,
@@ -737,7 +737,7 @@ const styles = StyleSheet.create({
   },
   selectionSection: {
     height: '52%',
-    backgroundColor: 'rgba(8, 30, 80, 0.88)',
+    backgroundColor: 'rgba(4, 22, 10, 0.88)',
     borderTopWidth: 1.8,
     borderColor: 'rgba(255, 255, 255, 0.06)',
     borderTopLeftRadius: 36,
@@ -755,10 +755,10 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   leaguePill: {
-    backgroundColor: 'rgba(8, 36, 104, 0.5)',
+    backgroundColor: 'rgba(5, 35, 15, 0.5)',
     borderWidth: 1.2,
     borderColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 14,
+    borderRadius: 6,
     paddingVertical: 8,
     paddingHorizontal: 16,
   },
@@ -767,7 +767,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 215, 0, 0.08)',
   },
   leaguePillText: {
-    color: '#C4DCFF',
+    color: '#CBE8D2',
     fontSize: 12,
     fontWeight: '800',
   },
@@ -788,10 +788,10 @@ const styles = StyleSheet.create({
   },
   teamListItem: {
     width: '31.5%',
-    backgroundColor: 'rgba(8, 36, 104, 0.35)',
+    backgroundColor: 'rgba(5, 35, 15, 0.35)',
     borderWidth: 1.2,
     borderColor: 'rgba(255, 255, 255, 0.04)',
-    borderRadius: 18,
+    borderRadius: 6,
     paddingVertical: 12,
     paddingHorizontal: 8,
     alignItems: 'center',
@@ -806,7 +806,7 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   teamListItemText: {
-    color: '#C4DCFF',
+    color: '#CBE8D2',
     fontSize: 10,
     fontWeight: '800',
     marginTop: 6,

@@ -796,7 +796,7 @@ export default function MatchScreen({
               styles.hudEnergyFill,
               {
                 width: `${energy}%`,
-                backgroundColor: supersonicActive ? '#FF007F' : '#7DFFA0',
+                backgroundColor: supersonicActive ? '#FF007F' : '#FFD23F',
               },
             ]}
           />
@@ -857,7 +857,7 @@ export default function MatchScreen({
               colors={['rgba(0, 229, 255, 0.25)', 'rgba(0, 229, 255, 0.08)']}
               style={styles.speedBtnGradient}
             >
-              <Text style={[styles.speedBtnText, styles.speedBtnTextActive, { color: '#B9FBFF' }]}>1x Normal</Text>
+              <Text style={[styles.speedBtnText, styles.speedBtnTextActive, { color: '#FFFFFF' }]}>1x Normal</Text>
             </LinearGradient>
           ) : (
             <Text style={styles.speedBtnText}>1x</Text>
@@ -891,7 +891,7 @@ export default function MatchScreen({
               colors={['rgba(0, 255, 102, 0.25)', 'rgba(0, 255, 102, 0.08)']}
               style={styles.speedBtnGradient}
             >
-              <Text style={[styles.speedBtnText, styles.speedBtnTextActive, { color: '#7DFFA0' }]}>4x Turbo</Text>
+              <Text style={[styles.speedBtnText, styles.speedBtnTextActive, { color: '#FFD23F' }]}>4x Turbo</Text>
             </LinearGradient>
           ) : (
             <Text style={styles.speedBtnText}>4x Turbo</Text>
@@ -1015,7 +1015,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     width: width * 0.9,
     height: 200,
-    borderRadius: 100,
+    borderRadius: 6,
     backgroundColor: 'rgba(0, 255, 102, 0.04)',
   },
   scoreboard: {
@@ -1034,8 +1034,8 @@ const styles = StyleSheet.create({
     left: 40,
     right: 40,
     height: 2,
-    backgroundColor: '#B9FBFF',
-    shadowColor: '#B9FBFF',
+    backgroundColor: '#FFFFFF',
+    shadowColor: '#FFFFFF',
     shadowOpacity: 0.8,
     shadowRadius: 8,
     elevation: 4,
@@ -1092,13 +1092,13 @@ const styles = StyleSheet.create({
   centerScoreBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(8, 30, 80, 0.88)',
+    backgroundColor: 'rgba(4, 22, 10, 0.88)',
     borderWidth: 1.5,
     borderColor: 'rgba(0, 229, 255, 0.25)',
-    borderRadius: 14,
+    borderRadius: 6,
     paddingVertical: 6,
     paddingHorizontal: 16,
-    shadowColor: '#B9FBFF',
+    shadowColor: '#FFFFFF',
     shadowOpacity: 0.2,
     shadowRadius: 10,
     elevation: 6,
@@ -1114,12 +1114,12 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: '#0E2A5C',
+    backgroundColor: '#0B1F3A',
     borderWidth: 2,
-    borderColor: '#B9FBFF',
+    borderColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#B9FBFF',
+    shadowColor: '#FFFFFF',
     shadowOpacity: 0.8,
     shadowRadius: 6,
     elevation: 4,
@@ -1141,13 +1141,13 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   hudEnergyText: {
-    color: '#C4DCFF',
+    color: '#CBE8D2',
     fontSize: 10,
     fontWeight: '900',
     letterSpacing: 1.5,
   },
   hudEnergyPercentText: {
-    color: '#7DFFA0',
+    color: '#FFD23F',
     fontSize: 10,
     fontWeight: '900',
     letterSpacing: 1,
@@ -1175,13 +1175,13 @@ const styles = StyleSheet.create({
   arenaContainer: {
     width: ARENA_SIZE + 24,
     height: ARENA_SIZE + 24,
-    backgroundColor: 'rgba(8, 36, 104, 0.25)',
+    backgroundColor: 'rgba(5, 35, 15, 0.25)',
     borderRadius: (ARENA_SIZE + 24) / 2,
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.06)',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#7DFFA0',
+    shadowColor: '#FFD23F',
     shadowOpacity: 0.25,
     shadowOffset: { width: 0, height: 0 },
     shadowRadius: 24,
@@ -1266,10 +1266,10 @@ const styles = StyleSheet.create({
   speedBtn: {
     flex: 1,
     height: 40,
-    backgroundColor: 'rgba(8, 36, 104, 0.45)',
+    backgroundColor: 'rgba(5, 35, 15, 0.45)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.06)',
-    borderRadius: 12,
+    borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
@@ -1285,7 +1285,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   speedBtnText: {
-    color: '#C4DCFF',
+    color: '#CBE8D2',
     fontSize: 12,
     fontWeight: '800',
   },
@@ -1295,10 +1295,10 @@ const styles = StyleSheet.create({
   narrationFeed: {
     flex: 1,
     width: '100%',
-    backgroundColor: 'rgba(8, 36, 104, 0.45)',
+    backgroundColor: 'rgba(5, 35, 15, 0.45)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.06)',
-    borderRadius: 20,
+    borderRadius: 6,
     padding: 14,
     marginBottom: 14,
   },
@@ -1364,7 +1364,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   narrationGoalText: {
-    color: '#7DFFA0',
+    color: '#FFD23F',
     fontWeight: '900',
   },
   cancelBtn: {
@@ -1373,7 +1373,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 59, 48, 0.04)',
     borderWidth: 1,
     borderColor: 'rgba(255, 59, 48, 0.2)',
-    borderRadius: 14,
+    borderRadius: 6,
     alignItems: 'center',
     marginBottom: 20,
   },
@@ -1384,7 +1384,7 @@ const styles = StyleSheet.create({
   },
   countdownOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(8, 30, 80, 0.92)',
+    backgroundColor: 'rgba(4, 22, 10, 0.92)',
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 100,
@@ -1392,7 +1392,7 @@ const styles = StyleSheet.create({
   countdownBox: {
     width: '80%',
     padding: 30,
-    borderRadius: 24,
+    borderRadius: 6,
     borderWidth: 1.5,
     borderColor: 'rgba(255, 215, 0, 0.15)',
     alignItems: 'center',
@@ -1437,7 +1437,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.5,
     shadowRadius: 20,
     elevation: 15,
-    backgroundColor: '#1559C9',
+    backgroundColor: '#0B1F3A',
     padding: 10,
     marginBottom: 16,
   },
@@ -1459,10 +1459,10 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   commentaryBalloon: {
-    backgroundColor: 'rgba(8, 36, 104, 0.7)',
+    backgroundColor: 'rgba(5, 35, 15, 0.7)',
     borderWidth: 1.5,
     borderColor: 'rgba(255, 215, 0, 0.25)',
-    borderRadius: 18,
+    borderRadius: 6,
     padding: 16,
     width: '85%',
     marginTop: 24,
