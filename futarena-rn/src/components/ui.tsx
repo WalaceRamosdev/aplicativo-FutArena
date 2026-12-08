@@ -15,7 +15,7 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { C, TITLE_FONT, LABEL_FONT, TONES, ButtonTone } from '../theme';
-import { levelFromXp, Profile } from '../progress';
+import { levelFromXp, Profile, ProgressManager, useProfile, MatchStyle } from '../progress';
 import { SoundManager } from '../sound';
 import { Team } from '../types';
 import { TeamAccent } from '../teamTheme';
@@ -254,7 +254,54 @@ export function ProgressBar({ value, max, color = C.grass }: { value: number; ma
   );
 }
 
+// Escolha do estilo de partida: Arena clássica (assistir) ou Modo Craque (jogar os lances)
+const MATCH_STYLES: { id: MatchStyle; label: string; sub: string }[] = [
+  { id: 'classic', label: 'ARENA CLÁSSICA', sub: 'Escudos na arena giratória' },
+  { id: 'craque', label: 'MODO CRAQUE', sub: 'Você decide os lances' },
+];
+
+export function MatchStyleToggle({ style }: { style?: StyleProp<ViewStyle> }) {
+  const profile = useProfile();
+  const current = profile?.matchStyle ?? 'classic';
+  return (
+    <View style={[styles.styleToggle, style]}>
+      {MATCH_STYLES.map(opt => {
+        const on = current === opt.id;
+        return (
+          <TouchableOpacity
+            key={opt.id}
+            activeOpacity={0.85}
+            style={[styles.styleOpt, on && styles.styleOptOn]}
+            onPress={() => {
+              if (on) return;
+              SoundManager.playClick();
+              Vibration.vibrate(8);
+              ProgressManager.setMatchStyle(opt.id);
+            }}
+          >
+            <Text style={[styles.styleOptLabel, on && { color: C.yellowText }]}>{opt.label}</Text>
+            <Text style={[styles.styleOptSub, on && { color: C.yellowText }]}>{opt.sub}</Text>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  styleToggle: {
+    flexDirection: 'row',
+    backgroundColor: C.cardStrong,
+    borderRadius: 4,
+    padding: 4,
+    gap: 4,
+    borderWidth: 1,
+    borderColor: C.cardLine,
+  },
+  styleOpt: { flex: 1, paddingVertical: 8, paddingHorizontal: 6, borderRadius: 3, alignItems: 'center' },
+  styleOptOn: { backgroundColor: C.yellow },
+  styleOptLabel: { color: C.white, fontFamily: TITLE_FONT, fontSize: 17, letterSpacing: 0.5 },
+  styleOptSub: { color: C.textSoft, fontFamily: LABEL_FONT, fontSize: 11.5 },
   halfLine: {
     position: 'absolute',
     left: 0,

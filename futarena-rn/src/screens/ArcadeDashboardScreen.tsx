@@ -6,6 +6,7 @@ import { Team, Standings, RoundMatch } from '../types';
 import { TeamShield } from './SelectionScreen';
 import { findTeamById, getLeagueName } from '../teams';
 import { SoundManager } from '../sound';
+import { MatchStyleToggle } from '../components/ui';
 
 interface ArcadeDashboardScreenProps {
   userTeam: Team;
@@ -252,6 +253,8 @@ export default function ArcadeDashboardScreen({
                 <Text style={styles.difficultyLabel}>ESTIMATIVA DE CONFRONTO:</Text>
                 <Text style={[styles.difficultyVal, { color: difficultyColor }]}>{difficultyText}</Text>
               </View>
+
+              <MatchStyleToggle style={{ marginTop: 12 }} />
 
               <View style={styles.actionButtons}>
                 <TouchableOpacity style={styles.playButton} onPress={handlePressPlay} activeOpacity={0.85}>

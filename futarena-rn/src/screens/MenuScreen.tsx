@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, TouchableOpacity, ScrollView, Modal, StatusBar,
 import { LinearGradient } from 'expo-linear-gradient';
 import { SoundManager } from '../sound';
 import { C, SKY_GRADIENT, TITLE_FONT, LABEL_FONT } from '../theme';
-import { GameButton, TopBar, TitleText, WhiteCard, ProgressBar, TeamAccentContext } from '../components/ui';
+import { GameButton, TopBar, TitleText, WhiteCard, ProgressBar, TeamAccentContext, MatchStyleToggle } from '../components/ui';
 import { getFavoriteTeam } from '../teamTheme';
 import { TeamShield } from './SelectionScreen';
 import { ProgressManager, useProfile, getMissionDef, DAILY_REWARDS } from '../progress';
@@ -183,7 +183,15 @@ export default function MenuScreen({
               </View>
             )}
 
-            <GameButton label="Jogar agora" sublabel="Partida rápida" tone="team" size="lg" onPress={() => onStartGameMode('quick')} />
+            <MatchStyleToggle />
+
+            <GameButton
+              label="Jogar agora"
+              sublabel={profile?.matchStyle === 'craque' ? 'Partida rápida · Modo Craque' : 'Partida rápida · Arena clássica'}
+              tone="team"
+              size="lg"
+              onPress={() => onStartGameMode('quick')}
+            />
 
             <View style={styles.grid2}>
               <GameButton label="Campeonato" tone="navy" style={{ flex: 1 }} onPress={() => onStartGameMode('arcade')} />
@@ -266,7 +274,7 @@ export default function MenuScreen({
                 <View style={[styles.toggleKnob, { alignSelf: soundEnabled ? 'flex-end' : 'flex-start' }]} />
               </TouchableOpacity>
             </View>
-            <Text style={styles.versionText}>Versão 2027.2</Text>
+            <Text style={styles.versionText}>Versão 2027.3</Text>
             <GameButton label="Fechar" tone="yellow" onPress={() => setShowSettingsModal(false)} />
           </WhiteCard>
         </View>
@@ -279,6 +287,10 @@ export default function MenuScreen({
             <Text style={styles.modalTitle}>COMO JOGAR</Text>
             <ScrollView style={{ flexGrow: 0, marginBottom: 14 }} showsVerticalScrollIndicator={false}>
               {[
+                ['Dois jeitos de jogar', 'Na Arena clássica você assiste aos escudos disputando a arena giratória. No Modo Craque você é o técnico e o craque: escolhe a tática, cuida do fôlego e decide os lances.'],
+                ['Lances decisivos', 'No Modo Craque o jogo para nos lances importantes. Toque na hora certa na barra, escolha o canto do chute ou pule para defender.'],
+                ['Tática e fôlego', 'Ataque total cria mais chances, mas cansa e deixa a defesa aberta. Faça substituições para recuperar o fôlego.'],
+                ['Pênaltis', 'Empate na partida rápida do Modo Craque vai para os pênaltis. O goleiro rival tem manias: observe.'],
                 ['Arena circular', 'Os escudos quicam pela arena e ganham velocidade a cada batida.'],
                 ['Gol giratório', 'Depois do primeiro gol, o campo gira. O gol sai quando o escudo entra no momento certo.'],
                 ['Força (OVR)', 'Times mais fortes puxam mais para o gol, mas zebra acontece!'],

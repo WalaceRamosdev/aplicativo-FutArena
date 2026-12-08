@@ -28,6 +28,8 @@ const MISSION_POOL: MissionDef[] = [
   { id: 'margin_2', title: 'Vença por 2 gols ou mais', target: 1, reward: 100 },
   { id: 'arcade_1', title: 'Jogue 1 partida no campeonato', target: 1, reward: 70 },
   { id: 'quick_2', title: 'Jogue 2 partidas rápidas', target: 2, reward: 60 },
+  { id: 'craque_1', title: 'Jogue 1 partida no Modo Craque', target: 1, reward: 70 },
+  { id: 'lances_5', title: 'Vença 5 lances decisivos', target: 5, reward: 90 },
 ];
 
 export interface AchievementDef {
@@ -50,6 +52,9 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'gols_50', title: 'Artilheiro', description: 'Marque 50 gols.', reward: 300, icon: '⚽' },
   { id: 'campeao', title: 'Campeão', description: 'Termine um campeonato em 1º lugar.', reward: 500, unlocks: 'pitch_ouro', icon: '🏆' },
   { id: 'colecionador', title: 'Colecionador', description: 'Tenha 6 itens visuais.', reward: 250, icon: '🎨' },
+  { id: 'paredao', title: 'Paredão', description: 'Faça 2 defesas de pênalti numa partida do Modo Craque.', reward: 200, icon: '🧤' },
+  { id: 'perfeito', title: 'Craque perfeito', description: 'Vença todos os lances decisivos de uma partida (mínimo 4).', reward: 250, icon: '🎯' },
+  { id: 'disputa', title: 'Sangue frio', description: 'Vença uma disputa de pênaltis.', reward: 150, icon: '🥅' },
 ];
 
 export interface MissionState {
@@ -69,6 +74,18 @@ export interface Profile {
   totals: { matches: number; wins: number; goals: number; winStreak: number };
   favoriteTeam: string | null; // time do coração (veste o app)
   favoriteAsked: boolean; // já perguntamos na primeira abertura
+  matchStyle: MatchStyle; // Arena clássica (assistir) ou Modo Craque (interativo)
+}
+
+export type MatchStyle = 'classic' | 'craque';
+
+// Desempenho no Modo Craque (lances decisivos, pênaltis e palpite)
+export interface CraqueStats {
+  momentsWon: number;
+  momentsTotal: number;
+  penaltySaves: number;
+  shootoutWon?: boolean;
+  predictionBonus: number;
 }
 
 export interface MatchRewardInput {
@@ -78,6 +95,7 @@ export interface MatchRewardInput {
   wasTurnaround?: boolean;
   hadLateGoal?: boolean;
   simulated?: boolean;
+  craque?: CraqueStats;
 }
 
 export interface RewardSummary {
@@ -146,6 +164,7 @@ function defaultProfile(): Profile {
     totals: { matches: 0, wins: 0, goals: 0, winStreak: 0 },
     favoriteTeam: null,
     favoriteAsked: false,
+    matchStyle: 'classic',
   };
 }
 
@@ -290,6 +309,12 @@ export const ProgressManager = {
     await persist();
   },
 
+  async setMatchStyle(style: MatchStyle) {
+    const p = await load();
+    p.matchStyle = style;
+    await persist();
+  },
+
   async markFavoriteAsked() {
     const p = await load();
     if (p.favoriteAsked) return;
@@ -345,6 +370,9 @@ export const ProgressManager = {
     } else {
       coins = 20 + (won ? 30 : draw ? 10 : 0) + gf * 5;
     }
+    const cq = input.craque;
+    // Modo Craque: bônus por lance vencido e pelo palpite certo
+    if (cq) coins += cq.momentsWon * 5 + cq.predictionBonus;
     p.coins += coins;
 
     const summary: RewardSummary = {
@@ -397,6 +425,8 @@ export const ProgressManager = {
       else if (m.id === 'margin_2' && gf - ga >= 2) inc = 1;
       else if (m.id === 'arcade_1' && mode === 'arcade') inc = 1;
       else if (m.id === 'quick_2' && mode === 'quick') inc = 1;
+      else if (m.id === 'craque_1' && cq) inc = 1;
+      else if (m.id === 'lances_5' && cq) inc = cq.momentsWon;
       if (inc > 0) {
         m.progress = Math.min(def.target, m.progress + inc);
         if (m.progress >= def.target) summary.missionsCompleted.push(def.title);
@@ -413,6 +443,9 @@ export const ProgressManager = {
     if (p.totals.matches >= 10) unlockAchievement(p, 'partidas_10', got);
     if (p.totals.matches >= 50) unlockAchievement(p, 'partidas_50', got);
     if (p.totals.goals >= 50) unlockAchievement(p, 'gols_50', got);
+    if (cq && cq.penaltySaves >= 2) unlockAchievement(p, 'paredao', got);
+    if (cq && cq.momentsTotal >= 4 && cq.momentsWon === cq.momentsTotal) unlockAchievement(p, 'perfeito', got);
+    if (cq && cq.shootoutWon) unlockAchievement(p, 'disputa', got);
     summary.achievements = got;
     summary.achievementCoins = got.reduce((s, a) => s + a.reward, 0);
 

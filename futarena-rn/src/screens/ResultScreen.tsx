@@ -5,6 +5,7 @@ import { Team } from '../types';
 import { TeamShield } from './SelectionScreen';
 import { AICommentator } from '../commentary';
 import { RewardSummary } from '../progress';
+import type { CraqueExtra } from './CraqueMatchScreen';
 import { C, SKY_GRADIENT, TITLE_FONT, LABEL_FONT } from '../theme';
 import { GameButton, TitleText, WhiteCard } from '../components/ui';
 
@@ -19,6 +20,7 @@ interface ResultScreenProps {
   standings?: any;
   userTeamId?: string;
   rewards?: RewardSummary | null;
+  craque?: CraqueExtra;
   onNextAction: () => void; // Revanche ou Voltar ao Campeonato
   onBackMenu: () => void;
 }
@@ -34,18 +36,27 @@ export default function ResultScreen({
   standings,
   userTeamId,
   rewards,
+  craque,
   onNextAction,
   onBackMenu,
 }: ResultScreenProps) {
-  const isDraw = score1 === score2;
-  const winner = score1 > score2 ? team1 : team2;
+  const pens = craque?.penalties;
+  const isDraw = score1 === score2 && !pens;
+  const winner = pens ? (pens[0] > pens[1] ? team1 : team2) : score1 > score2 ? team1 : team2;
 
   // No modo rápido o time do jogador é o primeiro escolhido
   const userId = userTeamId || team1.id;
   const userIsHome = team1.id === userId;
   const userScore = userIsHome ? score1 : score2;
   const oppScore = userIsHome ? score2 : score1;
-  const outcome = userScore > oppScore ? 'win' : userScore < oppScore ? 'loss' : 'draw';
+  const userPens = pens ? (userIsHome ? pens[0] : pens[1]) : 0;
+  const oppPens = pens ? (userIsHome ? pens[1] : pens[0]) : 0;
+  const outcome =
+    userScore > oppScore || (pens && userPens > oppPens)
+      ? 'win'
+      : userScore < oppScore || (pens && userPens < oppPens)
+        ? 'loss'
+        : 'draw';
 
   const pop = useRef(new Animated.Value(0.4)).current;
   const rewardIn = useRef(new Animated.Value(0)).current;
@@ -66,7 +77,7 @@ export default function ResultScreen({
 
   const handleShare = () => {
     Share.share({
-      message: `⚽ ${team1.name} ${score1} x ${score2} ${team2.name} no FutArena 2027! ${
+      message: `⚽ ${team1.name} ${score1} x ${score2} ${team2.name}${pens ? ` (pênaltis ${pens[0]} x ${pens[1]})` : ''} no FutArena 2027! ${
         outcome === 'win' ? 'Ganhei! 🏆' : outcome === 'draw' ? 'Ficou no empate.' : 'Revanche já!'
       }`,
     }).catch(() => {});
@@ -99,8 +110,45 @@ export default function ResultScreen({
               <Text style={styles.teamName} numberOfLines={1}>{team2.shortName}</Text>
             </View>
           </View>
-          {!isDraw && <Text style={styles.winnerText}>{winner.name} venceu</Text>}
+          {pens && (
+            <Text style={styles.pensText}>
+              Pênaltis: {pens[0]} x {pens[1]}
+            </Text>
+          )}
+          {!isDraw && <Text style={styles.winnerText}>{winner.name} venceu{pens ? ' nos pênaltis' : ''}</Text>}
         </WhiteCard>
+
+        {/* Desempenho no Modo Craque */}
+        {craque && (
+          <WhiteCard style={styles.craqueCard}>
+            <Text style={styles.rewardTitle}>SEU DESEMPENHO</Text>
+            <View style={styles.craqueRow}>
+              <View style={styles.craqueStat}>
+                <Text style={[styles.craqueVal, { color: craque.rating >= 7 ? C.grassDark : craque.rating >= 5.5 ? C.ink : C.red }]}>
+                  {craque.rating.toFixed(1).replace('.', ',')}
+                </Text>
+                <Text style={styles.craqueLabel}>NOTA</Text>
+              </View>
+              <View style={styles.craqueStat}>
+                <Text style={styles.craqueVal}>
+                  {craque.stats.momentsWon}/{craque.stats.momentsTotal}
+                </Text>
+                <Text style={styles.craqueLabel}>LANCES VENCIDOS</Text>
+              </View>
+              <View style={styles.craqueStat}>
+                <Text style={styles.craqueVal}>{craque.stats.penaltySaves}</Text>
+                <Text style={styles.craqueLabel}>DEFESAS DE PÊNALTI</Text>
+              </View>
+            </View>
+            {craque.prediction && (
+              <Text style={styles.rewardLine}>
+                {craque.prediction === 'acertou'
+                  ? `Palpite certo! +${craque.stats.predictionBonus} moedas`
+                  : 'Palpite errado desta vez.'}
+              </Text>
+            )}
+          </WhiteCard>
+        )}
 
         {/* Recompensas */}
         {rewards && (
@@ -167,6 +215,12 @@ const styles = StyleSheet.create({
   teamName: { color: C.ink, fontWeight: '900', fontSize: 13 },
   scoreText: { color: C.ink, fontFamily: TITLE_FONT, fontSize: 46 },
   scoreX: { color: C.inkSoft, fontSize: 24 },
+  pensText: { color: C.ink, fontFamily: TITLE_FONT, fontSize: 20, textAlign: 'center', marginTop: 8 },
+  craqueCard: { gap: 10 },
+  craqueRow: { flexDirection: 'row', gap: 8 },
+  craqueStat: { flex: 1, alignItems: 'center', backgroundColor: '#EEF2F6', borderRadius: 4, paddingVertical: 8 },
+  craqueVal: { color: C.ink, fontFamily: TITLE_FONT, fontSize: 28 },
+  craqueLabel: { color: C.inkSoft, fontFamily: LABEL_FONT, fontSize: 10.5, textAlign: 'center' },
   winnerText: { color: C.inkSoft, fontWeight: '800', textAlign: 'center', marginTop: 10, fontSize: 13 },
   rewardCard: { gap: 8 },
   rewardTitle: { color: C.ink, fontFamily: TITLE_FONT, fontSize: 22 },

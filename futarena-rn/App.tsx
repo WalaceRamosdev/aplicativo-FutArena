@@ -4,6 +4,7 @@ import MenuScreen from './src/screens/MenuScreen';
 import SelectionScreen from './src/screens/SelectionScreen';
 import ArcadeDashboardScreen from './src/screens/ArcadeDashboardScreen';
 import MatchScreen from './src/screens/MatchScreen';
+import CraqueMatchScreen, { CraqueExtra } from './src/screens/CraqueMatchScreen';
 import ResultScreen from './src/screens/ResultScreen';
 import ChampionScreen from './src/screens/ChampionScreen';
 import StatsScreen from './src/screens/StatsScreen';
@@ -78,6 +79,7 @@ export default function App() {
     score2: number;
     wasTurnaround: boolean;
     hadLateGoal: boolean;
+    craque?: CraqueExtra;
   } | null>(null);
 
   // Campanha Salva Info
@@ -374,11 +376,12 @@ export default function App() {
     score2: number,
     logs: string[],
     wasTurnaround: boolean,
-    hadLateGoal: boolean
+    hadLateGoal: boolean,
+    craque?: CraqueExtra
   ) => {
     if (!activeMatch) return;
 
-    setMatchResult({ score1, score2, wasTurnaround, hadLateGoal });
+    setMatchResult({ score1, score2, wasTurnaround, hadLateGoal, craque });
     setRewards(null);
 
     if (gameMode === 'quick') {
@@ -390,6 +393,7 @@ export default function App() {
           goalsAgainst: score2,
           wasTurnaround,
           hadLateGoal,
+          craque: craque?.stats,
         })
       );
       // Registra no histórico global
@@ -471,6 +475,7 @@ export default function App() {
         goalsAgainst: oppGoals,
         wasTurnaround,
         hadLateGoal,
+        craque: craque?.stats,
       });
       setRewards(matchRewards);
       const newCoins = coins + matchRewards.coins;
@@ -618,7 +623,20 @@ export default function App() {
         />
       )}
 
-      {currentScreen === 'match' && activeMatch && (
+      {currentScreen === 'match' && activeMatch && profile?.matchStyle === 'craque' && (
+        <CraqueMatchScreen
+          team1={activeMatch.team1}
+          team2={activeMatch.team2}
+          team1Ovr={activeMatch.team1Ovr}
+          team2Ovr={activeMatch.team2Ovr}
+          userSide={gameMode === 'arcade' && userTeam && activeMatch.team2.id === userTeam.id ? 2 : 1}
+          allowShootout={gameMode === 'quick'}
+          onMatchFinish={handleMatchFinish}
+          onCancel={handleBackToMenu}
+        />
+      )}
+
+      {currentScreen === 'match' && activeMatch && profile?.matchStyle !== 'craque' && (
         <MatchScreen
           team1={activeMatch.team1}
           team2={activeMatch.team2}
@@ -642,6 +660,7 @@ export default function App() {
           standings={standings}
           userTeamId={gameMode === 'arcade' ? userTeam?.id : undefined}
           rewards={rewards}
+          craque={matchResult.craque}
           onNextAction={handleResultNext}
           onBackMenu={handleBackToMenu}
         />
